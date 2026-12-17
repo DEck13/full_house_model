@@ -71,10 +71,8 @@
 1. Department of Statistics, University of Illinois Urbana-Champaign \\}
 
 \begin{abstract}
-We study a paradox in which an individual with greater latent aptitude exhibits lower observed achievement than an individual with lesser aptitude when comparisons are made across contexts. We formalize this phenomenon as the aptitude-achievement paradox and study its probability as a rank-reversal functional under selective observation. To study this quantity, we employ Full House Modeling, a rank-preserving selective-observation framework that maps observed achievements onto a latent rank scale by embedding observed systems within larger source populations and whose rank-preserving coupling admits a characterization result under natural invariance assumptions. We derive closed-form paradox probabilities when achievement distributions are identical across contexts and obtain explicit expressions and bounds when they differ, including tractable results under normality with reliable plug-in estimation. Our results show that paradox risk depends primarily on population and sampling ratios rather than absolute sizes. Under imperfect rank preservation, we derive a closed-form bounds of the paradox probability under a common copula, and the found the paradox probability is insensitive to the small rank agreement between the observed order statistic and its latent talent. An application to Major League Baseball illustrates how population depth and measurement environments can substantially alter cross-era comparisons. By elevating aptitude-achievement reversals from anecdotal concern to an estimable quantity, this work provides a formal framework for quantifying structural reversals in cross-contextual comparisons.
+We study a paradox in which an individual with greater latent aptitude exhibits lower observed achievement than an individual with lesser aptitude when comparisons are made across contexts. We formalize this phenomenon as the aptitude-achievement paradox and study its probability as a rank-reversal functional under selective observation. To study this quantity, we employ Full House Modeling, a rank-preserving selective-observation framework that maps observed achievements onto a latent rank scale by embedding observed systems within larger source populations and whose rank-preserving coupling admits a characterization result under natural invariance assumptions. We derive closed-form paradox probabilities when achievement distributions are identical across contexts and obtain explicit expressions and bounds when they differ, including tractable results under normality with reliable plug-in estimation. For fixed ranks and marginal distributions, exact percentile matching minimizes the reversal probability over all within-system couplings. We also derive bounds under a common copula with a specified Kendall coefficient. Our results show that paradox risk depends primarily on population and sampling ratios rather than absolute sizes. Under imperfect rank preservation, we derive a closed-form bounds of the paradox probability under a common copula, and the found the paradox probability is insensitive to the small rank agreement between the observed order statistic and its latent talent. An application to Major League Baseball illustrates how population depth and measurement environments can substantially alter cross-era comparisons. By elevating aptitude-achievement reversals from anecdotal concern to an estimable quantity, this work provides a formal framework for quantifying structural reversals in cross-contextual comparisons.
 \end{abstract}
-
-
 
 \section{Introduction}
 
@@ -118,7 +116,7 @@ Let $X_{i,(j)}$ and $Y_{i,(j)}$ denote the $j$th order statistic for system $i$.
 
 As an example, consider the selection rule $S_{i,j} = 1 \;\Longleftrightarrow\; X_{i,j} \ge X_{i,(N_i-n_i+1)}$, which selects the top $n_i$ individuals in population $i$. In this case, the pairs take the form $(Y_{i,(j)}, X_{i,(N_i - n_i + j)})$ for $j = 1,\ldots,n_i$.
 
-The key feature of Full House Modeling is the explicit connection between the elements forming the $(Y_{i,(j)}, X_{i,(r_{i,j})})$ pairs. This construction can be understood as a rank-preserving transformation between latent aptitude and observed achievement. Based on the probability integral transform, Full House Modeling specifies this connection as
+The key feature of Full House Modeling is the explicit connection between an observed order statistic and its corresponding latent population order statistic. For a fixed observed rank $j\in\{1,\ldots,n_i\}$, this connection is specified through a rank-preserving coupling based on the probability integral transform as follows. 
 \begin{equation} \label{eq:truepar}
 \begin{split}
   Y_{i, (j)} &= F_{Y_{i, (j)}}^{-1} \circ F_{X_{i, (r_{i,j})}} \left(X_{i, (r_{i,j})}\right), \\
@@ -129,9 +127,8 @@ where $S_{i,j} = 1$, and both $F_{Y_i}$ and $F_X$ are continuous and invertible.
 
 \begin{defn} [Full House Model]
 \label{def:fhm}
-Consider populations indexed by $i$ with sizes $N_i$ and system sizes $n_i$, where $N_i \geq n_i$. Let latent variables $X_{i,j} \overset{iid}{\sim} F_X$, $j = 1,\ldots,N_i$, and define the selection indicators $S_{i,j} := 1_i(X_{i,j}, \mathbf{X}_{i,-j})$, where $S_{i,j}=1$ indicates inclusion in the observed system. Let $Y_{i,j} \overset{iid}{\sim} F_{Y_i}$, $j = 1,\ldots,n_i$, denote observed outcomes for the selected individuals. Form pairs $(Y_{i,(j)}, X_{i,(r_{i,j})})$, $j = 1,\ldots,n_i$, corresponding to the individuals for which $S_{i,j}=1$. Then the Full House Model generates $Y_{i,(j)}$ values according to \eqref{eq:truepar}, where $F_{Y_i}$ and $F_X$ are continuous and invertible.
+Consider populations indexed by $i$ with sizes $N_i$ and system sizes $n_i$, where $N_i \geq n_i$. Let latent variables $X_{i,j} \overset{iid}{\sim} F_X$, $j = 1,\ldots,N_i$, and define the selection indicators $S_{i,j} := 1_i(X_{i,j}, \mathbf{X}_{i,-j})$, where $S_{i,j}=1$ indicates inclusion in the observed system. Let $Y_{i,j} \overset{iid}{\sim} F_{Y_i}$, $j = 1,\ldots,n_i$, denote observed outcomes for the selected individuals. For a fixed observed rank $j \in \{1,\ldots,n_i\}$, consider the pair $(Y_{i,(j)}, X_{i,(r_{i,j})})$ corresponding to the same selected individual $\ell$ with $S_{i,\ell}=1$, where $r_{i,j}$ denotes the rank of that individual's latent aptitude within the full population of size $N_i$. Then the Full House Model generates $Y_{i,(j)}$ values according to \eqref{eq:truepar}, where $F_{Y_i}$ and $F_X$ are continuous and invertible.
 \end{defn}
-
 
 
 \begin{table}
@@ -154,7 +151,7 @@ $r_{i,j}$ & Latent population rank corresponding to observed rank $j$ \\
 
 
 
-The Full House Model defines a joint distribution over $(X,Y)$ together with selection indicators $S_{i,j}$. Latent variables $X$ are drawn iid from $F_X$, and the selection indicators determine inclusion in the observed system. Conditional on inclusion, observed outcomes are generated through the rank-preserving coupling in \eqref{eq:truepar}.
+For a fixed observed rank $j$, the Full House Model specifies a joint distribution for the pair $(Y_{i,(j)},X_{i,(r_{i,j})})$. The selection mechanism determines the corresponding latent population rank $r_{i,j}$, while the rank-preserving coupling in \eqref{eq:truepar} specifies the dependence between the two order statistics, preserving their respective marginal distributions.
 
 The Full House Model induces structural missingness by construction: for any individual $j$ such that $S_{i,j} = 0$, the corresponding observed statistic $Y_{i,j}$ is undefined. In subsequent sections, we consider probabilities involving both latent and observed quantities. To formalize this setting, we treat $Y_{i,j}$ as a random variable defined only on the event $\{S_{i,j}=1\}$. For example, $\Prob\big(X_{i,j}\in A,\; Y_{i,j}\in B,\; S_{i,j} = 1\big)$ is well-defined for Borel sets \(A,B\subset \mathbb R\), whereas $Y_{i,j}$ is not defined on $\{S_{i,j} = 0\}$. This perspective allows selection mechanisms to be incorporated into probabilistic statements without imputing counterfactual outcomes.
 
@@ -177,10 +174,10 @@ This representation replaces explicit order-statistic distributions with Beta di
 Combining \eqref{eq:betarepX} and \eqref{eq:betarepY} yields
 $$
 X_{i,(r_{i,j})} = F_X^{-1}\!\left(
-F_{U_{i,(r_{i,j})}} \circ F_{U_{i,(j)}} \circ F_{Y_i}\!\left(Y_{i,(j)}\right)
+F^{-1}_{U_{i,(r_{i,j})}} \circ F_{U_{i,(j)}} \circ F_{Y_i}\!\left(Y_{i,(j)}\right)
 \right).
 $$
-Define $W_{i,j} = F_{U_{i,(r_{i,j})}} \circ F_{U_{i,(j)}} \circ F_{Y_i}(Y_{i,(j)})$. Since $F_X$ is monotone, so is its inverse, which implies
+Define $W_{i,j} = F^{-1}_{U_{i,(r_{i,j})}} \circ F_{U_{i,(j)}} \circ F_{Y_i}(Y_{i,(j)})$. Since $F_X$ is monotone, so is its inverse, which implies
 $$
 W_{i_1,j_1} \ge W_{i_2,j_2} \;\;\Longrightarrow\;\; 
 F_X^{-1}(W_{i_1,j_1}) \ge F_X^{-1}(W_{i_2,j_2}).
@@ -193,12 +190,12 @@ The representation in \eqref{eq:truepar} may appear as a modeling choice. The fo
 \label{thm:FHM-characterization-clean}
 Fix a population $i$. Let $X_{i,1},\dots,X_{i,N_i}$ be i.i.d.\ from a continuous distribution $F_X$. Suppose there exists a set $\mathcal{R}_i \subset \{1,\dots,N_i\}$ such that $S_{i,j} = 1 \;\Longleftrightarrow\; r_{i,j} \in \mathcal{R}_i$, where $r_{i,j}$ is the rank of $X_{i,j}$ among $(X_{i,1},\dots,X_{i,N_i})$. 
 
-For each observed rank $j$, suppose there exists a measurable strictly increasing function $\psi_{i,j}:\mathbb{R}\to\mathbb{R}$ such that $Y_{i,(j)} = \psi_{i,j}\!\big(X_{i,(r_{i,j})}\big)$ a.s., and assume $F_{Y_{i,(j)}}$ is continuous. Then, for each observed rank $j$,
+Fix an observed rank $j\in\{1,\ldots,n_i\}$ and suppose there exists a measurable strictly increasing function $\psi_{i,j}:\mathbb{R}\to\mathbb{R}$ such that $Y_{i,(j)}=\psi_{i,j}(X_{i,(r_{i,j})})$ almost surely, and assume that $F_{Y_{i,(j)}}$ is continuous. Then, for each observed rank $j$,
 $$
 Y_{i,(j)} = F_{Y_{i,(j)}}^{-1} \circ F_{X_{i,(r_{i,j})}}\!\left(X_{i,(r_{i,j})}\right)
 \quad \text{a.s.}
 $$
-Moreover, this representation is unique up to null sets and coincides with that induced by the Full House Model in Definition~\ref{def:fhm}.
+Moreover, for the specified rank $j$, this representation is unique up to null sets and coincides with the coupling specified in Definition~\ref{def:fhm}.
 \end{theorem}
 
 
@@ -348,7 +345,7 @@ Consider a Full House Model in Definition~\ref{def:fhm} with two
 populations and $F_{Y_i}=F_Y$ for $i=1,2$, where the system inclusion
 function is $1_i(X_{i,j}\geq X_{i,(N_i-n_i+1)})$.
 In the notation of Theorem~\ref{theorem:samedistgeneral}, assume
-$0\leq j<n_1$, $k=j$, and
+$0 < j<n_1$, $k=j$, and
 \[
  \frac{n_1}{N_1}\leq\frac{n_2}{N_2},
  \qquad N_2-N_1>n_2-n_1\geq0.
@@ -357,469 +354,1161 @@ Then technical condition~\eqref{eq:technical-condition} holds, and
 the conclusion of Theorem~\ref{theorem:samedistgeneral} follows.
 \end{prop}
 
-
+% Main manuscript input. Replace the entire Section 4, stopping immediately
+% before Section 5, with \input{section4_revised}.
+% The existing theorem environments, \Prob and cross-document labels are used.
 \section{Paradox Under Different Distributions}
 \label{sec:diffdist}
 
-In this section we will provide aptitude-achievement paradox probability results in a Full House Modeling setting involving two populations when we relax the specification that $F_{Y_1} = F_{Y_2}$ in Definition~\ref{def:fhm}. This setting is essential for applications because measurement environments often differ across contexts. We first provide bounds for aptitude-achievement paradox probability in general settings. We then provide explicit aptitude-achievement paradox probability results when $Y_1$ and $Y_2$ are normally distributed with different means and variances.
+In Section~\ref{sec:samedist}, the common achievement distribution
+cancels from the comparison of observed ranks. When the distributions
+differ, the same achievement can occupy different percentiles in the two
+systems. We first bound the effect of this difference on the paradox
+probability. We then study Gaussian achievements and the effect of
+estimating their distributional parameters.
+
+Throughout this section, consider two independent systems under
+Definition~\ref{def:fhm}. Suppose that $S_{i,(N_i)}=1$ for $i=1,2$,
+so that $r_{i,n_i}=N_i$. Write $M_i=Y_{i,(n_i)}$ and $A_i=X_{i,(N_i)}$.
+For these ranks the probability in \eqref{eq:simpleparadox} is
+\[
+ \theta_n
+ =\Prob\!\left(X_{1,(N_1)}>X_{2,(N_2)},\,
+               Y_{1,(n_1)}<Y_{2,(n_2)}\right)
+ =\Prob(A_1>A_2,\,M_1<M_2).
+\]
+The index $n$ identifies the design $(n_1,n_2,N_1,N_2)$.
+Let $H_i(x)=F_{Y_{i,(n_i)}}(x)=F_{Y_i}(x)^{n_i}$.
+By \eqref{eq:truepar}, the maximum achievement and its paired aptitude
+have the same percentile,
+\[
+ U_i=H_i(M_i)=F_X(A_i)^{N_i}.
+\]
+Thus $U_1$ and $U_2$ are independent uniform random variables on $(0,1)$.
+This identity holds even when $F_{Y_1}\ne F_{Y_2}$.
 
 \subsection{General bounds}
+\label{subsec:general-bounds}
 
-The general bounds we derive require a relaxed form of first-order stochastic dominance under which the distributions of $Y_1$ and $Y_2$ are `close' to each other. More formally, we introduce first-order $\varepsilon$-weak stochastic dominance, which is necessary for our aptitude-achievement paradox probability results.
+To compare $\theta_n$ with the probability in
+Corollary~\ref{corollary:samedisttop}, we separate the two directions
+in which the achievement distribution functions can differ.
 
-\begin{defn}\label{def:stodom}
-We will say that $Y_2$ is first order $\varepsilon$-weakly stochastically dominant over $Y_1$ if, for some $\varepsilon > 0$, 
-$
-  F_{Y_2}(y) \leq F_{Y_1}(y) \leq F_{Y_2}(y) + \varepsilon
-$
-for all $y$, and there exists some $y$ for which 
-$
-  F_{Y_2}(y) < F_{Y_1}(y).
-$
+\begin{defn}[One-sided Kolmogorov distances]\label{def:stodom}
+For the achievement distribution functions $F_{Y_1}$ and $F_{Y_2}$, define
+\[
+ \delta_+=\sup_{x\in\mathbb R}\{F_{Y_1}(x)-F_{Y_2}(x)\},
+ \qquad
+ \delta_-=\sup_{x\in\mathbb R}\{F_{Y_2}(x)-F_{Y_1}(x)\}.
+\]
+Their maximum is the Kolmogorov distance between the two distributions.
 \end{defn}
 
-The condition $F_{Y_2}(y)\le F_{Y_1}(y)$, for all $y$ is exactly the usual first-order stochastic dominance condition \citep{quirk1962admissibility}, so $Y_1$ is stochastically larger than $Y_2$. The additional upper bound $F_{Y_1}(y)\le F_{Y_2}(y)+\varepsilon$ does not reverse the dominance direction; rather, it requires that the pointwise gap between the two distribution functions be uniformly bounded by $\varepsilon$. Thus $Y_2$ dominates $Y_1$, but only by at most $\varepsilon$ in the Kolmogorov distance on the one-sided scale. The strict inequality at some $y$ excludes the degenerate case $F_{Y_1}\equiv F_{Y_2}$.
+Write $z^+=\max\{z,0\}$. For the same population and system sizes, let
+\[
+ \theta_{0,n}=
+ \left\{\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}\right\}^{+},
+ \qquad C_{n_1,n_2}=\frac{n_1n_2}{n_1+n_2-1}.
+\]
+Here $\theta_{0,n}$ is the paradox probability under identical
+achievement distributions.
 
-Under first-order $\varepsilon$-weak stochastic dominance, we derive a general lower and upper bound on the aptitude-achievement paradox probability when $F_{Y_1}\neq F_{Y_2}$.
-
-\begin{prop} \label{prop:weakstodom}
-Consider the Full House Model in Definition~\ref{def:fhm} with two populations $i=1,2$. Suppose that the selection indicators satisfy $S_{i,(N_i)} = 1$. Further suppose that $Y_2$ is first order $\varepsilon$-weakly stochastically dominant over $Y_1$ for some $\varepsilon > 0$ and $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$. Then,
-\begin{equation} \label{eq:paradox2}
-\begin{split}
-  &\frac{n_2}{n_1 + n_2} - \frac{N_2}{N_1 + N_2} \leq \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) \\
-  &\qquad\leq n_2\sum_{i=0}^{n_1} \frac{{n_1 \choose i}\varepsilon^i}{n_1+n_2-i}- \frac{N_2}{N_1 + N_2}
-  %\frac{n_2}{n_1 + n_2} + \varepsilon \frac{n_1n_2}{n_1 + n_2 - 1} - \frac{N_2}{N_1 + N_2}  + o(\varepsilon).
-\end{split}
+\begin{prop}\label{prop:weakstodom}
+Under the assumptions of this section, for any $1\le n_i\le N_i$,
+$i=1,2$,
+\begin{equation}\label{eq:paradox2}
+ \{\theta_{0,n}-C_{n_1,n_2}\delta_-\}^{+}
+ \le \theta_n \le
+ \min\left\{\frac{N_1}{N_1+N_2},\,
+             \theta_{0,n}+C_{n_1,n_2}\delta_+\right\}.
 \end{equation}
 \end{prop}
 
-\noindent \textbf{Remarks}:
-When $\varepsilon=0$, the upper and lower bounds coincide with the identical-distribution expression in Corollary \ref{corollary:samedisttop}. 
+For a fixed value $M_2=x$, increasing $F_{Y_1}(x)$ increases the
+probability that all $n_1$ achievements fall below $x$. This explains
+why $\delta_+$ controls the increase over $\theta_{0,n}$ and $\delta_-$
+controls the decrease. In particular, if the Kolmogorov distance is at
+most $\varepsilon$, then
+$|\theta_n-\theta_{0,n}|\le C_{n_1,n_2}\varepsilon$.
+The bounds allow the distribution functions to cross.
 
-Proposition~\ref{prop:weakstodom} provides bounds on the paradox probability under general achievement distributions. For example, when $Y_i \sim N(\mu_i, \sigma^2)$, $i = 1,2$, with $\mu_1 < \mu_2$ and common variance, $\varepsilon$ can be bounded explicitly as a function of $(\mu_2 - \mu_1)/\sigma$. Beyond such bounds, we can obtain explicit aptitude-achievement paradox probabilities when $Y_i \sim N(\mu_i,\sigma_i^2)$, $i = 1,2$, allowing variances to differ across contexts.
+\medskip\noindent\textbf{Remark (First-order stochastic dominance).}
+If $F_{Y_2}(x)\le F_{Y_1}(x)$ for every $x$, then $Y_2$ first-order
+stochastically dominates $Y_1$. In this case $\delta_-=0$ and
+$\theta_n\ge\theta_{0,n}$. If also $\delta_+\le\varepsilon$, then
+\[
+ \theta_{0,n}\le\theta_n\le
+ \min\left\{\frac{N_1}{N_1+N_2},\,
+             \theta_{0,n}+C_{n_1,n_2}\varepsilon\right\}.
+\]
 
+\medskip\noindent\textbf{Bounds under upper-tail conditions.}
+Because the comparison involves maxima, a bound on the distribution
+functions above a threshold can suffice. For $x_0\in\mathbb R$ define
+$\delta_+(x_0)$ and $\delta_-(x_0)$ as in Definition~\ref{def:stodom},
+with the suprema restricted to $x\ge x_0$. Then
+\[
+\begin{aligned}
+ \theta_n &\ge
+ \left\{\theta_{0,n}-C_{n_1,n_2}\delta_-(x_0)-H_2(x_0)\right\}^{+},\\
+ \theta_n &\le
+ \min\left\{\frac{N_1}{N_1+N_2},\,
+ \theta_{0,n}+C_{n_1,n_2}\delta_+(x_0)+H_2(x_0)\right\}.
+\end{aligned}
+\]
+The additional term $H_2(x_0)=F_{Y_2}(x_0)^{n_2}$ is the probability
+that $M_2$ falls below the threshold. It decays exponentially in $n_2$
+for fixed $F_{Y_2}(x_0)<1$. For example, if $Y_i\sim N(\mu,\sigma_i^2)$
+and $\sigma_2>\sigma_1$, the distribution functions cross at $\mu$,
+but $\delta_-(\mu)=0$. Hence $\theta_n\ge\{\theta_{0,n}-2^{-n_2}\}^{+}$.
 
 \subsection{Normal distributions}
 \label{subsec:normal}
 
-
-This section develops explicit aptitude-achievement paradox probabilities \eqref{eq:simpleparadox} when a Full House Model in Definition~\ref{def:fhm} specifies $Y_i \sim N(\mu_i,\sigma_i^2)$, $i = 1,2$. We focus on systems where $S_{i,(N_i)} = 1$ for $i = 1,2$. The outline is similar to Section~\ref{sec:samedist} in the sense that a technical condition is needed to prove the main result, and further results provide configurations satisfying this condition. However, with $Y_i \sim N(\mu_i,\sigma_i^2)$, the technical condition yields a remainder term that prevents an exact closed-form expression. We show that this remainder is negligible under mild conditions on population fractions and distributional parameters.
-
-Similar to the proof of Theorem~\ref{theorem:samedistgeneral}, Lemma~\ref{lemma:rep} provides a representation conducive to the integration required for the present analysis. In the Gaussian setting, we use \eqref{eq:pararep2} in Lemma~\ref{lemma:rep} to express the aptitude-achievement paradox probability as
-$$
- \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = \Prob\left( g_{n_1,n_2}\left(Y_{2,(n_2)}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right),
-$$
-where, from the definition of $g$ in Lemma~\ref{lemma:rep} applied to our current setting, we have 
-\begin{equation} \label{eq:gnorm}
-	  g_{n_1, n_2}(x) = F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right) = \Phi^{-1}\left(\Phi\left(\frac{x-\mu_2}{\sigma_2}\right)^\frac{n_2N_1}{N_2n_1}\right)\sigma_1 +\mu_1,
+We first isolate the part of the comparison that requires control of
+the upper tails. This step applies to general achievement distributions.
+Set $a_n=N_1/N_2$. Given $M_2=x$, the inequalities $A_1>A_2$ and
+$M_1<M_2$ are equivalent, up to null sets, to
+$H_2(x)^{a_n}<U_1<H_1(x)$. In the notation of Section~\ref{sec:samedist},
+the lower endpoint on the achievement scale, for $0<H_2(x)<1$, is
+\begin{equation}\label{eq:gnorm}
+ g_{n_1,n_2}(x)=H_1^{-1}\!\left(H_2(x)^{a_n}\right)
+ =F_{Y_1}^{-1}\!\left(F_{Y_2}(x)^{n_2N_1/(n_1N_2)}\right).
 \end{equation}
-and $\Phi$ defines the cumulative distribution function of the standard normal distribution. Integrating over the joint order-statistic distribution yields
+The two marginal comparison probabilities are
 \begin{align}
-&\Prob\left(g_{n_1,n_2}(Y_{2,(n_2)}) < Y_{1,(n_1)} < Y_{2,(n_2)}\right) \\&= \int_{-\infty}^{\infty} \int_{g_{n_1, n_2}(x)}^{x}
-   dF_{Y_1,(n_1)}(y) 1_{\{g_{n_1, n_2}(x) \leq x\}} \,dF_{Y_2,(n_2)}(x) \\
-   &= \int_{-\infty}^{\infty} 
-   \left(F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right) 1_{\{g_{n_1, n_2}(x) \leq x\}}\,dF_{Y_2,(n_2)}(x)
-	= I + R,
-\label{eq:main-decomp}
+ p_n&=\Prob(M_2>M_1)=\int_{\mathbb R}H_1(x)\,dH_2(x),
+ \label{eq:achievement-win}\\
+ q_n&=\Prob(A_2>A_1)=\int_{\mathbb R}H_2(x)^{a_n}\,dH_2(x)
+      =\frac{N_2}{N_1+N_2}.\label{eq:aptitude-win}
 \end{align}
+Conditioning on $M_2$ and using $z^+=z+(-z)^+$ gives
+\begin{equation}\label{eq:main-decomp}
+ \theta_n=\int_{\mathbb R}\{H_1(x)-H_2(x)^{a_n}\}^{+}\,dH_2(x)
+          =I_n+R_n,
+\end{equation}
 where
-\begin{equation} \label{eq:integral}
- I := \int_{-\infty}^{\infty} 
-   \left(F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right) \,dF_{Y_2,(n_2)}(x),
-\end{equation}
-and
-\begin{equation} \label{eq:remainder}
-  R := - \int_{A^c} 
-    \left(F_{Y_1}(x)^{n_1}-F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right) \,dF_{Y_2,(n_2)}(x),
-\end{equation}
-with
+\begin{align}
+ I_n&=\int_{\mathbb R}\{H_1(x)-H_2(x)^{a_n}\}\,dH_2(x)=p_n-q_n,
+ \label{eq:integral}\\
+ R_n&=\int_{\mathbb R}\{H_2(x)^{a_n}-H_1(x)\}^{+}\,dH_2(x)
+     =\Prob(A_2>A_1,\,M_2<M_1).\label{eq:remainder}
+\end{align}
+Thus $R_n$ is the probability of a reversal in the opposite direction.
+It receives contributions only from the complement of
 \begin{equation}\label{eq:A}
-  A = \left\{x : F_{Y_1}^{-1} \!\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right)
-	\le x \right\}.
+ \mathcal A_n=\{x:H_1(x)\ge H_2(x)^{a_n}\}
+ =\left\{x:F_{Y_1}(x)^{n_1/N_1}\ge F_{Y_2}(x)^{n_2/N_2}\right\},
 \end{equation}
-Under the Gaussian specification,
-$$
-	A = \left\{ x \in \mathbb{R} : \Phi\!\left(\frac{x-\mu_2}
-		{\sigma_2}\right)^{\frac{n_2}{N_2}} \le
-	\Phi\!\left(\frac{x-\mu_1}{\sigma_1}\right)^{\frac{n_1}{N_1}}
-	\right\}.
-$$
-The following lemma shows that the remainder term is negligible under mild parameter restrictions.
+which is equivalent to $g_{n_1,n_2}(x)\le x$ when $0<H_2(x)<1$.
 
-
-\begin{lemma}
-\label{lemma:Rbound}
-Assume the setting leading to the decomposition
-\eqref{eq:main-decomp}, and let $R$ denote the corresponding
-remainder term \eqref{eq:remainder}. If
-$\frac{n_1}{N_1}\le\frac{n_2}{N_2}$, $\sigma_1\le\sigma_2$, and $\mu_1\le\mu_2$,
-then
-\begin{equation} \label{eq:remainder-bound}
-  |R| \leq \left(\frac{1}{2}\right)^{n_2}.
+\begin{lemma}[Upper-tail bound]\label{lemma:Rbound}
+Suppose there exists $x_0$ with $F_{Y_2}(x_0)<1$ such that
+\[
+ F_{Y_1}(x)^{n_1/N_1}\ge F_{Y_2}(x)^{n_2/N_2}
+ \qquad\text{for every }x\ge x_0.
+\]
+Then
+\begin{equation}\label{eq:remainder-bound}
+ 0\le R_n\le
+ \frac{F_{Y_2}(x_0)^{n_2(1+a_n)}}{1+a_n}.
 \end{equation}
+For fixed achievement distributions, if the same $x_0$ works for
+all sufficiently large designs, then $R_n=O(\rho^{n_2})$ for some
+$\rho\in(0,1)$ as $n_2\to\infty$.
 \end{lemma}
 
-Therefore, although the remainder term in \eqref{eq:remainder} arises from the restriction of the integration domain to $A$, it is exponentially small in $n_2$ under a familiar ordering of population fractions (see Proposition~\ref{prop:weakstodom}) and a simple parametric configuration. Consequently, the aptitude--achievement paradox probability is well approximated by the unrestricted integral given by \eqref{eq:integral} with $R$ contributing only a negligible correction for moderately large $n_2$. 
+\medskip\noindent\textbf{Identical achievement distributions.}
+If $F_{Y_1}=F_{Y_2}$, then $H_1(x)=H_2(x)^{n_1/n_2}$.
+The two powers of $H_2(x)$ in \eqref{eq:remainder} have the same
+ordering for every $x$. Hence
+\[
+ R_n=\int_0^1\{u^{a_n}-u^{n_1/n_2}\}^{+}\,du
+ =\left\{\frac{N_2}{N_1+N_2}-\frac{n_2}{n_1+n_2}\right\}^{+}.
+\]
+In particular, $R_n=0$ if and only if $n_1/N_1\le n_2/N_2$.
 
-We now introduce a multivariate normal representation allowing a closed-form expression of the principal term. Let $\mathbf{W} \sim \mathcal{N}_{n_1+n_2-1}(\mathbf{0}, \boldsymbol{\Sigma})$, with block covariance matrix
+\medskip\noindent\textbf{Checking the upper-tail condition under normality.}
+Suppose $Y_i\sim N(\mu_i,\sigma_i^2)$ with $\sigma_i>0$.
+Let $\Phi$ and $\phi$ denote the standard normal distribution function
+and density. If $n_1/N_1\le n_2/N_2$, $\sigma_1\le\sigma_2$ and
+$\mu_1\le\mu_2$, then $F_{Y_1}(x)\ge F_{Y_2}(x)$ for $x\ge\mu_2$.
+Lemma~\ref{lemma:Rbound} with $x_0=\mu_2$ gives
+\[
+ R_n\le\frac{2^{-n_2(1+a_n)}}{1+a_n}\le 2^{-n_2}.
+\]
+More generally, with fixed Gaussian parameters, a common threshold
+exists for all sufficiently large designs if
+\[
+ \limsup_{n\to\infty}\frac{n_1/N_1}{n_2/N_2}<\infty
+\]
+and either $\sigma_2>\sigma_1$ or both $\sigma_2=\sigma_1$ and
+$\mu_2>\mu_1$. We verify this claim in the supplement
+immediately after the proof of Lemma~\ref{lemma:Rbound}.
+
+\paragraph{Gaussian representation.}
+Under normality, \eqref{eq:gnorm} becomes
+\[
+ g_{n_1,n_2}(x)=\mu_1+\sigma_1\Phi^{-1}\!\left(
+ \Phi\!\left(\frac{x-\mu_2}{\sigma_2}\right)^{n_2N_1/(n_1N_2)}
+ \right).
+\]
+To evaluate $p_n$, we compare a specified observation in system~2
+with all the other observations in the two systems. The resulting
+Gaussian differences share one observation, which induces the following
+covariance structure.
+Let $c=\sigma_2/\sigma_1$, let $\mathbf 1_k$ be a $k$-vector of ones,
+and write $\mathbf I_k$ for the identity matrix and
+$\mathbf J_k=\mathbf 1_k\mathbf 1_k^\top$. For a centered Gaussian vector
+$\mathbf W$ of dimension $n_1+n_2-1$, specify the covariance matrix
 \begin{equation}\label{eq:Sigma}
-\boldsymbol{\Sigma} =
-\begin{bmatrix}
-\Sigma_{11} & \Sigma_{12} \\
-\Sigma_{12}^\top & \Sigma_{22}
-\end{bmatrix},
+ \boldsymbol\Sigma=
+ \begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\
+                 \Sigma_{12}^{\top}&\Sigma_{22}\end{pmatrix},
 \end{equation}
-where
-\begin{align}\label{eq:Sigmastructure}
-\Sigma_{11} = I_{n_1} + \frac{\sigma_2^2}{\sigma_1^2} J_{n_1}, 
-\qquad
-\Sigma_{12} = \frac{\sigma_2}{\sigma_1} \, \mathbf{1}_{n_1} \mathbf{1}_{n_2-1}^\top, 
-\qquad
-\Sigma_{22} = I_{n_2-1} + J_{n_2-1}.
-\end{align}
-where $I_k$ denotes the $k \times k$ identity matrix and $J_k = \mathbf{1}_k \mathbf{1}_k^\top$ denotes the $k \times k$ matrix of ones. With this structure we now provide an explicit aptitude-achievement paradox probability, the main result of this section. %We focus on the case of top-ranked individuals, which admits a tractable representation under normality. This setting captures one of the most common comparison of interest in practice and allows for a closed-form approximation. Extensions to general order statistics appear substantially more complex and are left for future work.
-
-The following theorem provides an essentially closed-form expression for the aptitude-achievement paradox probability under Gaussian achievement distributions, with a remainder term that decays exponentially in $n_2$ under natural ratio and parameter conditions. The ordering conditions encode a setting in which system 1 is more selective relative to its underlying population, while system 2 is more favorable in observed achievement, producing the configuration most conducive to aptitude-achievement reversals.
-
-\begin{theorem} 
-\label{theorem:normalgeneral}
-Assume a Full House Model in Definition~\ref{def:fhm} and additionally specify that $Y_i \sim N(\mu_i,\sigma_i^2)$, and suppose that the selection indicators satisfy $S_{i,(N_i)} = 1$ for $i = 1,2$. Let $\mathbf{W} \sim \mathcal{N}_{(n_1 + n_2 - 1)}(\boldsymbol{0}, \boldsymbol{\Sigma})$ where $\boldsymbol{\Sigma}$ is as defined in \eqref{eq:Sigma} and \eqref{eq:Sigmastructure}. Then,  
-\begin{equation} \label{eq:paradoxnormal}
-\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = n_2F_{\mathbf{W}}(\mathbf{w}) - \frac{N_2}{N_1 + N_2} + R,	
+with blocks
+\begin{equation}\label{eq:Sigmastructure}
+ \Sigma_{11}=\mathbf I_{n_1}+c^2\mathbf J_{n_1},\quad
+ \Sigma_{12}=c\mathbf 1_{n_1}\mathbf 1_{n_2-1}^{\top},\quad
+ \Sigma_{22}=\mathbf I_{n_2-1}+\mathbf J_{n_2-1}.
 \end{equation}
-where $R$ is defined in \eqref{eq:remainder}, $F_{\mathbf{W}}$ is the distribution function of $\mathbf{W}$, and the first $n_1$ elements of $\mathbf{w}$ are $\frac{\mu_2 - \mu_1}{\sigma_1}$ and the last $n_2-1$ elements are 0. Moreover, if $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, $\sigma_1 \leq \sigma_2$, and $\mu_1 \leq \mu_2$, then $|R| \leq \left(\frac{1}{2}\right)^{n_2}$.
-\end{theorem}
-% $\mathbf{w} = (\frac{\mu_2 - \mu_1}{\sigma_1}, \dots, \frac{\mu_2 - \mu_1}{\sigma_1}, 0, \dots, 0)$,
+Let $\mathbf w$ have first $n_1$ entries
+$(\mu_2-\mu_1)/\sigma_1$ and remaining $n_2-1$ entries zero.
+When $n_2=1$, the second block is absent.
+Write $F_{\mathbf W}$ for the joint distribution function of $\mathbf W$.
 
-Additional simulations in the Supplement \ref{simu_theorem} compare Monte Carlo paradox probabilities with the multivariate-normal formula of Theorem \ref{theorem:normalgeneral} and show close agreement.
-
-We now show that plug-in estimators obtained by replacing $\mu_i$ and $\sigma_i$, $i=1,2$, with consistent estimators yield asymptotically valid estimates of the paradox probability in \eqref{eq:paradoxnormal}.
-
-\begin{theorem}
-\label{theorem:plugin}
-Assume the setting of Theorem~\ref{theorem:normalgeneral} with $\sigma_1 < \sigma_2$, and $\mu_1 < \mu_2$, and let $\widehat F_{\mathbf W}(\mathbf w)$ and $\widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)$, respectively, denote the plug-in estimator of $F_{\mathbf W}(\mathbf w)$ and the paradox probability in \eqref{eq:paradoxnormal} obtained by replacing $\mu_i,\sigma_i$ with consistent estimators $\hat\mu_i,\hat\sigma_i$, $i=1,2$. Suppose
-\begin{align*}
-\frac{\hat\sigma_1}{\hat\sigma_2}
--
-\frac{\sigma_1}{\sigma_2}
-=
-o_P\!\left(\frac{1}{\log n_1}\right),
-\qquad
-\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
--
-\frac{\mu_2-\mu_1}{\sigma_2}
-=
-o_P\!\left(\frac{1}{\sqrt{\log n_1}}\right),
-\end{align*}
-
-and \[
-\sqrt{\log n_1}\,|C-B|\to\infty,
-\]
-where \[
-C := \frac{\mu_2-\mu_1}{\sigma_2}
--
-\frac{\sigma_1}{\sigma_2}\sqrt{2\log n_1}, \qquad B := -\sqrt{2\log(n_2-1)},
-\]
-Then, 
-$
-  \frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} \xrightarrow{P}1
-$
-and
-$$
-  \widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)- \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)
-   \xrightarrow{P}0.
-$$
+\begin{theorem}\label{theorem:normalgeneral}
+Under the Gaussian specification above,
+\begin{equation}\label{eq:paradoxnormal}
+ \theta_n=n_2F_{\mathbf W}(\mathbf w)-\frac{N_2}{N_1+N_2}+R_n,
+ \qquad p_n=n_2F_{\mathbf W}(\mathbf w).
+\end{equation}
+Here $R_n$ is given by \eqref{eq:remainder}. For fixed Gaussian parameters,
+if the upper-tail condition of Lemma~\ref{lemma:Rbound} holds with a common
+threshold for all sufficiently large designs, then $R_n=O(\rho^{n_2})$
+for some $\rho\in(0,1)$ as $n_2\to\infty$.
 \end{theorem}
 
-\textbf{Remark}: The rates in Theorem~\ref{theorem:plugin} arise from the logarithmic scaling appearing in Gaussian extreme-value approximations (see \cite{embrechts2013modelling}) and are relatively weak. In particular, they are satisfied whenever
-$
-\hat\mu_i - \mu_i = O_P(n_i^{-1/2})
-$
-and
-$
-\hat\sigma_i - \sigma_i = O_P(n_i^{-1/2}),
-$
-holds for standard plug-in estimators such as maximum likelihood estimators, provided that $n_2 = O(n_1)$.
+\medskip\noindent\textbf{Probabilistic interpretation.}
+The probability $F_{\mathbf W}(\mathbf w)$ is the chance that one
+specified observation in system~2 exceeds the other $n_1+n_2-1$
+achievements. Each of the $n_2$ observations has the same chance to be
+the unique maximum, so summing these disjoint probabilities gives $p_n$.
+Likewise, the $N_1+N_2$ latent aptitudes are exchangeable, and $N_2$
+belong to population~2. This gives $q_n$. Subtraction cancels the event
+that system~2 wins both comparisons. The difference $p_n-q_n$ therefore
+counts the reversal of interest positively and the opposite reversal
+negatively. Adding $R_n$ recovers $\theta_n$.
 
-\section{Imperfect Rank Preservation}
+Supplementary Section~\ref{simu_theorem} compares the Gaussian formula
+with Monte Carlo estimates.
+
+\paragraph{Plug-in estimation.}
+Treat the four sizes as known and write
+\[
+ r=\frac{\sigma_1}{\sigma_2},\qquad d=\frac{\mu_2-\mu_1}{\sigma_2},
+ \qquad D_n(k)=(\log k)|\widehat r-r|
+              +\sqrt{\log k}\,|\widehat d-d|.
+\]
+A hat denotes substitution of the parameter estimates throughout a
+functional. In particular, $F_{\widehat{\mathbf W}}(\widehat{\mathbf w})$
+uses both the fitted covariance matrix and the fitted evaluation point.
+The exact plug-in estimator is
+$\widehat\theta_n=\widehat p_n-q_n+\widehat R_n$.
+
+\begin{theorem}[Plug-in consistency]\label{theorem:plugin}
+Assume the Gaussian model with fixed parameters, $n_1,n_2\to\infty$,
+and consistent estimators of $\mu_i$ and $\sigma_i$ with
+$\widehat\sigma_i>0$ for $i=1,2$. The means, scales and sampling
+fractions may have either ordering.
+\begin{enumerate}
+\item If $D_n(\min\{n_1,n_2\})=o_P(1)$, then
+\[
+ |\widehat p_n-p_n|+|\widehat R_n-R_n|
+   +|\widehat\theta_n-\theta_n|\xrightarrow{P}0.
+\]
+In particular, if $R_n\to0$, then $\widehat R_n\xrightarrow{P}0$
+and $(\widehat p_n-q_n)-\theta_n\xrightarrow{P}0$.
+\item If $D_n(n_1)=o_P(1)$, then, in addition,
+\[
+ \frac{F_{\widehat{\mathbf W}}(\widehat{\mathbf w})}
+      {F_{\mathbf W}(\mathbf w)}
+ =\frac{\widehat p_n}{p_n}\xrightarrow{P}1.
+\]
+\end{enumerate}
+\end{theorem}
+
+Root-$n_i$ consistent estimators in each system give
+$|\widehat r-r|+|\widehat d-d|=O_P(n_1^{-1/2}+n_2^{-1/2})$
+by smoothness at positive scales. They satisfy part~1 for arbitrary
+relative growth of $n_1$ and $n_2$, and part~2 if, for example,
+$\log n_1=o(\sqrt{n_2})$. Part~2 concerns the achievement comparison.
+The paradox probability itself can be zero.
+
+Part~1 permits a nonvanishing remainder in the exact estimator.
+A common threshold as in Lemma~\ref{lemma:Rbound} suffices to omit
+$\widehat R_n$ while retaining absolute consistency.
+When $\theta_n\to\theta_\infty$, it follows that
+$\widehat\theta_n\xrightarrow{P}\theta_\infty$.
+The following growth conditions identify the limit and allow ordinary
+parameter consistency without the rates in Theorem~\ref{theorem:plugin}.
+
+\begin{corollary}\label{corollary:paradox-limit}
+Assume the Gaussian model with fixed parameters and $n_1,n_2\to\infty$.
+Suppose
+\[
+ \frac{N_1}{N_2}\to a_0\in(0,\infty),
+ \qquad
+ \liminf_{n\to\infty}\frac{\log n_2}{\log n_1}>
+ \left(\frac{\sigma_1}{\sigma_2}\right)^2.
+\]
+Then $\theta_n\to a_0/(1+a_0)$. For consistent estimators of the
+Gaussian parameters with positive estimated scales,
+\[
+ \widehat\theta_n\xrightarrow{P}\frac{a_0}{1+a_0},
+ \qquad
+ \widehat p_n-q_n\xrightarrow{P}\frac{a_0}{1+a_0}.
+\]
+\end{corollary}
+
+Under these conditions, system~2 has the larger achievement maximum
+with probability tending to one. The limiting paradox probability is
+therefore the limiting probability that population~1 has the larger
+latent maximum. In particular, if $N_1/N_2\to a_0\in(0,\infty)$ and
+the ratio $(n_1/N_1)/(n_2/N_2)$ is bounded, then $n_1=O(n_2)$. The logarithmic growth condition
+therefore holds whenever $\sigma_2>\sigma_1$.
+
+These results use the equality of the observed and latent percentiles
+within each system. In the next section we examine how the paradox
+probability changes when these percentiles are imperfectly associated.
+
+%
+%\section{Paradox Under Different Distributions}
+%\label{sec:diffdist}
+%
+%In this section we will provide aptitude-achievement paradox probability results in a Full House Modeling setting involving two populations when we relax the specification that $F_{Y_1} = F_{Y_2}$ in Definition~\ref{def:fhm}. This setting is essential for applications because measurement environments often differ across contexts. We first provide bounds for aptitude-achievement paradox probability in general settings. We then provide explicit aptitude-achievement paradox probability results when $Y_1$ and $Y_2$ are normally distributed with different means and variances.
+%
+%\subsection{General bounds}
+%
+%The general bounds we derive require a relaxed form of first-order stochastic dominance under which the distributions of $Y_1$ and $Y_2$ are `close' to each other. More formally, we introduce first-order $\varepsilon$-weak stochastic dominance, which is necessary for our aptitude-achievement paradox probability results.
+%
+%\begin{defn}\label{def:stodom}
+%We will say that $Y_2$ is first order $\varepsilon$-weakly stochastically dominant over $Y_1$ if, for some $\varepsilon > 0$, 
+%$
+%  F_{Y_2}(y) \leq F_{Y_1}(y) \leq F_{Y_2}(y) + \varepsilon
+%$
+%for all $y$, and there exists some $y$ for which 
+%$
+%  F_{Y_2}(y) < F_{Y_1}(y).
+%$
+%\end{defn}
+%
+%The condition $F_{Y_2}(y)\le F_{Y_1}(y)$, for all $y$ is exactly the usual first-order stochastic dominance condition \citep{quirk1962admissibility}, so $Y_1$ is stochastically larger than $Y_2$. The additional upper bound $F_{Y_1}(y)\le F_{Y_2}(y)+\varepsilon$ does not reverse the dominance direction; rather, it requires that the pointwise gap between the two distribution functions be uniformly bounded by $\varepsilon$. Thus $Y_2$ dominates $Y_1$, but only by at most $\varepsilon$ in the Kolmogorov distance on the one-sided scale. The strict inequality at some $y$ excludes the degenerate case $F_{Y_1}\equiv F_{Y_2}$.
+%
+%Under first-order $\varepsilon$-weak stochastic dominance, we derive a general lower and upper bound on the aptitude-achievement paradox probability when $F_{Y_1}\neq F_{Y_2}$.
+%
+%\begin{prop} \label{prop:weakstodom}
+%Consider the Full House Model in Definition~\ref{def:fhm} with two populations $i=1,2$. Suppose that the selection indicators satisfy $S_{i,(N_i)} = 1$. Further suppose that $Y_2$ is first order $\varepsilon$-weakly stochastically dominant over $Y_1$ for some $\varepsilon > 0$ and $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$. Then,
+%\begin{equation} \label{eq:paradox2}
+%\begin{split}
+%  &\frac{n_2}{n_1 + n_2} - \frac{N_2}{N_1 + N_2} \leq \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) \\
+%  &\qquad\leq n_2\sum_{i=0}^{n_1} \frac{{n_1 \choose i}\varepsilon^i}{n_1+n_2-i}- \frac{N_2}{N_1 + N_2}
+%  %\frac{n_2}{n_1 + n_2} + \varepsilon \frac{n_1n_2}{n_1 + n_2 - 1} - \frac{N_2}{N_1 + N_2}  + o(\varepsilon).
+%\end{split}
+%\end{equation}
+%\end{prop}
+%
+%\noindent \textbf{Remarks}:
+%When $\varepsilon=0$, the upper and lower bounds coincide with the identical-distribution expression in Corollary \ref{corollary:samedisttop}. 
+%
+%Proposition~\ref{prop:weakstodom} provides bounds on the paradox probability under general achievement distributions. For example, when $Y_i \sim N(\mu_i, \sigma^2)$, $i = 1,2$, with $\mu_1 < \mu_2$ and common variance, $\varepsilon$ can be bounded explicitly as a function of $(\mu_2 - \mu_1)/\sigma$. Beyond such bounds, we can obtain explicit aptitude-achievement paradox probabilities when $Y_i \sim N(\mu_i,\sigma_i^2)$, $i = 1,2$, allowing variances to differ across contexts.
+%
+%
+%\subsection{Normal distributions}
+%\label{subsec:normal}
+%
+%
+%This section develops explicit aptitude-achievement paradox probabilities \eqref{eq:simpleparadox} when a Full House Model in Definition~\ref{def:fhm} specifies $Y_i \sim N(\mu_i,\sigma_i^2)$, $i = 1,2$. We focus on systems where $S_{i,(N_i)} = 1$ for $i = 1,2$. The outline is similar to Section~\ref{sec:samedist} in the sense that a technical condition is needed to prove the main result, and further results provide configurations satisfying this condition. However, with $Y_i \sim N(\mu_i,\sigma_i^2)$, the technical condition yields a remainder term that prevents an exact closed-form expression. We show that this remainder is negligible under mild conditions on population fractions and distributional parameters.
+%
+%Similar to the proof of Theorem~\ref{theorem:samedistgeneral}, Lemma~\ref{lemma:rep} provides a representation conducive to the integration required for the present analysis. In the Gaussian setting, we use \eqref{eq:pararep2} in Lemma~\ref{lemma:rep} to express the aptitude-achievement paradox probability as
+%$$
+% \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = \Prob\left( g_{n_1,n_2}\left(Y_{2,(n_2)}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right),
+%$$
+%where, from the definition of $g$ in Lemma~\ref{lemma:rep} applied to our current setting, we have 
+%\begin{equation} \label{eq:gnorm}
+%	  g_{n_1, n_2}(x) = F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right) = \Phi^{-1}\left(\Phi\left(\frac{x-\mu_2}{\sigma_2}\right)^\frac{n_2N_1}{N_2n_1}\right)\sigma_1 +\mu_1,
+%\end{equation}
+%and $\Phi$ defines the cumulative distribution function of the standard normal distribution. Integrating over the joint order-statistic distribution yields
+%\begin{align}
+%&\Prob\left(g_{n_1,n_2}(Y_{2,(n_2)}) < Y_{1,(n_1)} < Y_{2,(n_2)}\right) \\&= \int_{-\infty}^{\infty} \int_{g_{n_1, n_2}(x)}^{x}
+%   dF_{Y_1,(n_1)}(y) 1_{\{g_{n_1, n_2}(x) \leq x\}} \,dF_{Y_2,(n_2)}(x) \\
+%   &= \int_{-\infty}^{\infty} 
+%   \left(F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right) 1_{\{g_{n_1, n_2}(x) \leq x\}}\,dF_{Y_2,(n_2)}(x)
+%	= I + R,
+%\label{eq:main-decomp}
+%\end{align}
+%where
+%\begin{equation} \label{eq:integral}
+% I := \int_{-\infty}^{\infty} 
+%   \left(F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right) \,dF_{Y_2,(n_2)}(x),
+%\end{equation}
+%and
+%\begin{equation} \label{eq:remainder}
+%  R := - \int_{A^c} 
+%    \left(F_{Y_1}(x)^{n_1}-F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right) \,dF_{Y_2,(n_2)}(x),
+%\end{equation}
+%with
+%\begin{equation}\label{eq:A}
+%  A = \left\{x : F_{Y_1}^{-1} \!\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right)
+%	\le x \right\}.
+%\end{equation}
+%Under the Gaussian specification,
+%$$
+%	A = \left\{ x \in \mathbb{R} : \Phi\!\left(\frac{x-\mu_2}
+%		{\sigma_2}\right)^{\frac{n_2}{N_2}} \le
+%	\Phi\!\left(\frac{x-\mu_1}{\sigma_1}\right)^{\frac{n_1}{N_1}}
+%	\right\}.
+%$$
+%The following lemma shows that the remainder term is negligible under mild parameter restrictions.
+%
+%
+%\begin{lemma}
+%\label{lemma:Rbound}
+%Assume the setting leading to the decomposition
+%\eqref{eq:main-decomp}, and let $R$ denote the corresponding
+%remainder term \eqref{eq:remainder}. If there exists $x_0$ with $F_2(x_0)<1$ such that
+%\[
+% F_1(x)^{n_1/N_1}\ge F_2(x)^{n_2/N_2}\qquad (x\ge x_0),
+%\]
+%then the remainder in \eqref{eq:remainder} satisfies
+%\begin{equation}\label{eq:remainder-bound}
+% 0\le R\leq
+%\frac{N_2}{N_1+N_2}
+%F_2(x_0)^{n_2(1+N_1/N_2)}.
+%\end{equation}
+%
+%For fixed margins, a common $x_0$ valid eventually gives exponential
+%decay as $n_2\to\infty$.
+%
+%%If
+%%$\frac{n_1}{N_1}\le\frac{n_2}{N_2}$, $\sigma_1\le\sigma_2$, and $\mu_1\le\mu_2$,
+%%then
+%%\begin{equation} \label{eq:remainder-bound}
+%%  |R| \leq \left(\frac{1}{2}\right)^{n_2}.
+%%\end{equation}
+%%\end{lemma}
+%
+%\begin{proof}
+%The variables $U_i=H_i(M_i)=F_X(A_i)^{N_i}$ are independent uniforms
+%on $(0,1)$. Given $M_2=x$, the event $\{M_1>M_2,A_2>A_1\}$ is equivalent,
+%up to null sets, to $H_1(x)<U_1<H_2(x)^a$. Thus, writing $[z]_+=\max(z,0)$,
+%\[
+% R=\Pr(M_1>M_2,A_2>A_1)
+%   =\int [H_2(x)^a-H_1(x)]_+\,dH_2(x).
+%\]
+%The integrand vanishes for $x\ge x_0$ and is bounded by $H_2(x)^a$
+%elsewhere. Integrating $u^a$ from $0$ to $H_2(x_0)$ proves the bound.
+%\end{proof}
+%
+%Therefore, although the remainder term in \eqref{eq:remainder} arises from the restriction of the integration domain to $A$, it is exponentially small in $n_2$ under a familiar ordering of population fractions (see Proposition~\ref{prop:weakstodom}) and a simple parametric configuration. Consequently, the aptitude--achievement paradox probability is well approximated by the unrestricted integral given by \eqref{eq:integral} with $R$ contributing only a negligible correction for moderately large $n_2$. 
+%
+%We now introduce a multivariate normal representation allowing a closed-form expression of the principal term. Let $\mathbf{W} \sim \mathcal{N}_{n_1+n_2-1}(\mathbf{0}, \boldsymbol{\Sigma})$, with block covariance matrix
+%\begin{equation}\label{eq:Sigma}
+%\boldsymbol{\Sigma} =
+%\begin{bmatrix}
+%\Sigma_{11} & \Sigma_{12} \\
+%\Sigma_{12}^\top & \Sigma_{22}
+%\end{bmatrix},
+%\end{equation}
+%where
+%\begin{align}\label{eq:Sigmastructure}
+%\Sigma_{11} = I_{n_1} + \frac{\sigma_2^2}{\sigma_1^2} J_{n_1}, 
+%\qquad
+%\Sigma_{12} = \frac{\sigma_2}{\sigma_1} \, \mathbf{1}_{n_1} \mathbf{1}_{n_2-1}^\top, 
+%\qquad
+%\Sigma_{22} = I_{n_2-1} + J_{n_2-1}.
+%\end{align}
+%where $I_k$ denotes the $k \times k$ identity matrix and $J_k = \mathbf{1}_k \mathbf{1}_k^\top$ denotes the $k \times k$ matrix of ones. With this structure we now provide an explicit aptitude-achievement paradox probability, the main result of this section. %We focus on the case of top-ranked individuals, which admits a tractable representation under normality. This setting captures one of the most common comparison of interest in practice and allows for a closed-form approximation. Extensions to general order statistics appear substantially more complex and are left for future work.
+%
+%The following theorem provides an essentially closed-form expression for the aptitude-achievement paradox probability under Gaussian achievement distributions, with a remainder term that decays exponentially in $n_2$ under natural ratio and parameter conditions. The ordering conditions encode a setting in which system 1 is more selective relative to its underlying population, while system 2 is more favorable in observed achievement, producing the configuration most conducive to aptitude-achievement reversals.
+%
+%\begin{theorem} 
+%\label{theorem:normalgeneral}
+%Assume a Full House Model in Definition~\ref{def:fhm} and additionally specify that $Y_i \sim N(\mu_i,\sigma_i^2)$, and suppose that the selection indicators satisfy $S_{i,(N_i)} = 1$ for $i = 1,2$. Let $\mathbf{W} \sim \mathcal{N}_{(n_1 + n_2 - 1)}(\boldsymbol{0}, \boldsymbol{\Sigma})$ where $\boldsymbol{\Sigma}$ is as defined in \eqref{eq:Sigma} and \eqref{eq:Sigmastructure}. Then,  
+%\begin{equation} \label{eq:paradoxnormal}
+%\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = n_2F_{\mathbf{W}}(\mathbf{w}) - \frac{N_2}{N_1 + N_2} + R,	
+%\end{equation}
+%where $R$ is defined in \eqref{eq:remainder}, $F_{\mathbf{W}}$ is the distribution function of $\mathbf{W}$, and the first $n_1$ elements of $\mathbf{w}$ are $\frac{\mu_2 - \mu_1}{\sigma_1}$ and the last $n_2-1$ elements are 0. Moreover, if $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, $\sigma_1 \leq \sigma_2$, and $\mu_1 \leq \mu_2$, then $|R| \leq \left(\frac{1}{2}\right)^{n_2}$.
+%\end{theorem}
+%% $\mathbf{w} = (\frac{\mu_2 - \mu_1}{\sigma_1}, \dots, \frac{\mu_2 - \mu_1}{\sigma_1}, 0, \dots, 0)$,
+%
+%Additional simulations in the Supplement \ref{simu_theorem} compare Monte Carlo paradox probabilities with the multivariate-normal formula of Theorem \ref{theorem:normalgeneral} and show close agreement.
+%
+%We now show that plug-in estimators obtained by replacing $\mu_i$ and $\sigma_i$, $i=1,2$, with consistent estimators yield asymptotically valid estimates of the paradox probability in \eqref{eq:paradoxnormal}.
+%
+%\begin{theorem}
+%\label{theorem:plugin}
+%Assume the setting of Theorem~\ref{theorem:normalgeneral} with $\sigma_1 < \sigma_2$, and $\mu_1 < \mu_2$, and let $\widehat F_{\mathbf W}(\mathbf w)$ and $\widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)$, respectively, denote the plug-in estimator of $F_{\mathbf W}(\mathbf w)$ and the paradox probability in \eqref{eq:paradoxnormal} obtained by replacing $\mu_i,\sigma_i$ with consistent estimators $\hat\mu_i,\hat\sigma_i$, $i=1,2$. Suppose
+%\begin{align*}
+%\frac{\hat\sigma_1}{\hat\sigma_2}
+%-
+%\frac{\sigma_1}{\sigma_2}
+%=
+%o_P\!\left(\frac{1}{\log n_1}\right),
+%\qquad
+%\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
+%-
+%\frac{\mu_2-\mu_1}{\sigma_2}
+%=
+%o_P\!\left(\frac{1}{\sqrt{\log n_1}}\right),
+%\end{align*}
+%
+%and \[
+%\sqrt{\log n_1}\,|C-B|\to\infty,
+%\]
+%where \[
+%C := \frac{\mu_2-\mu_1}{\sigma_2}
+%-
+%\frac{\sigma_1}{\sigma_2}\sqrt{2\log n_1}, \qquad B := -\sqrt{2\log(n_2-1)},
+%\]
+%Then, 
+%$
+%  \frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} \xrightarrow{P}1
+%$
+%and
+%$$
+%  \widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)- \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)
+%   \xrightarrow{P}0.
+%$$
+%\end{theorem}
+%
+%\textbf{Remark}: The rates in Theorem~\ref{theorem:plugin} arise from the logarithmic scaling appearing in Gaussian extreme-value approximations (see \cite{embrechts2013modelling}) and are relatively weak. In particular, they are satisfied whenever
+%$
+%\hat\mu_i - \mu_i = O_P(n_i^{-1/2})
+%$
+%and
+%$
+%\hat\sigma_i - \sigma_i = O_P(n_i^{-1/2}),
+%$
+%holds for standard plug-in estimators such as maximum likelihood estimators, provided that $n_2 = O(n_1)$.
+%
+%The preceding results distinguish two sources of uncertainty in aptitude–achievement comparisons. The first arises from differences in population sizes, selection intensity, and achievement distributions across systems. The second arises from uncertainty about the dependence between observed achievement and latent aptitude. Under exact rank preservation, the first set of quantities determines the paradox probability. Under imperfect rank preservation, additional information about the dependence structure is required. The common-copula bounds provide a way to assess the extent of this uncertainty without specifying a particular parametric copula family.
+%
+%\section{Imperfect Rank Preservation}
+%We now investigate the practical implications of these results. We first examine how population and observed sample sizes affect reversal probabilities under common achievement distributions, distinguishing the exact ratio-based characterization for maxima from the numerical behavior of lower-ranked observations. We then consider an application to Major League Baseball, where both the eligible population and the distribution of observed achievement vary substantially across eras. This application allows us to investigate how population depth, measurement environments, and assumptions about rank preservation jointly influence comparisons of exceptional performers.
+%
+%\label{sec:imperfect-rank-preservation}
+%
+%The rank-preservation assumption supplies the link between an observed order
+%statistic and its latent population counterpart.  It is stronger than an
+%assumption about the two marginal distributions: after both order statistics
+%are transformed to uniform probability coordinates, rank preservation sets the
+%two coordinates equal almost surely.  This restriction is useful because it
+%identifies the paradox probability, but it is unlikely to hold exactly when
+%achievement is affected by measurement error, temporary shocks, or other
+%features not shared with aptitude.  We therefore study how the paradox
+%probability changes when the latent and observed rank coordinates are allowed
+%to be imperfectly associated.
+%
+%Kendall's rank correlation \citep{kendall1938new} provides a scale-free
+%measure of this association. Let \((U_i,V_i)\) and \((U_i',V_i')\) be
+%independent copies from system \(i\). Kendall's rank correlation is
+%\[
+%\tau_i
+%=
+%\Pr\{(U_i-U_i')(V_i-V_i')>0\}
+%-
+%\Pr\{(U_i-U_i')(V_i-V_i')<0\}.
+%\]
+%Consequently, the probability that a randomly chosen pair is ordered
+%differently by the observed and latent coordinates is
+%\[
+%\Pr\{(U_i-U_i')(V_i-V_i')<0\}=\frac{1-\tau_i}{2}.
+%\]
+%Thus, \(\tau_i=1\) recovers rank preservation, whereas \(\tau_i=0\) means
+%that concordance and discordance are equally likely. 
+%
+%\subsection{A general copula representation}
+%
+%Let \(Y_{i,(j)}\) be the observed order statistic under comparison, and let
+%\(X_{i,(r_{i,j})}\) be its latent population counterpart.  Under the top-selection
+%interpretation, \(r_{i,j}=N_i-n_i+j\).  Define their continuous distribution
+%functions
+%\[
+%H_i(y)=I_{j,n_i-j+1}\{F_{Y_i}(y)\},
+%\qquad
+%K_i(x)=I_{r_{i,j},N_i-r_{i,j}+1}\{F_{X_i}(x)\},
+%\]
+%and the uniform coordinates
+%\[
+%U_i=H_i\{Y_{i,(j)}\},
+%\qquad
+%V_i=K_i\{X_{i,(r_{i,j})}\}.
+%\]
+%Let \(C_i\) denote the copula of \((U_i,V_i)\), and assume that the two
+%systems are independent.  Introduce the comparison boundaries
+%\[
+%g(u)=H_1\{H_2^{-1}(u)\},
+%\qquad
+%\ell(v)=K_1\{K_2^{-1}(v)\}.
+%\]
+%
+%\begin{prop}[Copula representation of the paradox probability]
+%\label{prop:general-copula-paradox}
+%Under the preceding conditions, the paradox probability is
+%\[
+%\theta(C_1,C_2)
+%=
+%\int_{[0,1]^2}
+%\left[g(u)-C_1\{g(u),\ell(v)\}\right]\,dC_2(u,v).
+%\]
+%If \(C_2\) has density \(c_2\), this becomes
+%\[
+%\theta(C_1,C_2)
+%=
+%\int_0^1\int_0^1
+%\left[g(u)-C_1\{g(u),\ell(v)\}\right]
+%c_2(u,v)\,du\,dv.
+%\]
+%\end{prop}
+%
+%\begin{proof}
+%Conditional on \((U_2,V_2)=(u,v)\), the achievement comparison is equivalent
+%to \(U_1<g(u)\), and the aptitude comparison is equivalent to
+%\(V_1>\ell(v)\).  Hence,
+%\[
+%\begin{aligned}
+%\Pr\{U_1<g(u),V_1>\ell(v)\}
+%&=\Pr\{U_1<g(u)\}
+%  -\Pr\{U_1<g(u),V_1\leq\ell(v)\}\\
+%&=g(u)-C_1\{g(u),\ell(v)\}.
+%\end{aligned}
+%\]
+%Integrating this conditional probability with respect to the copula measure of
+%\((U_2,V_2)\) gives the result.
+%\end{proof}
+%
+%For a continuous copula, Kendall's coefficient satisfies
+%\[
+%\tau(C)=4\int_{[0,1]^2}C(u,v)\,dC(u,v)-1.
+%\]
+%Proposition~\ref{prop:general-copula-paradox} depends on the full copulas
+%\((C_1,C_2)\), whereas \((\tau_1,\tau_2)\) supplies only two scalar
+%restrictions.  Therefore, without an additional copula restriction, the
+%general object determined by Kendall's coefficients is the identified set
+%\[
+%\Theta(\tau_1,\tau_2)
+%=
+%\left\{
+%\theta(C_1,C_2):\tau(C_1)=\tau_1,\ \tau(C_2)=\tau_2
+%\right\},
+%\]
+%rather than a single probability.
+%\subsection{Bounds under a common copula}
+%
+%The identified set becomes more informative if the two systems share a
+%copula. Define
+%\[
+%\Theta_{\mathrm{same}}(\tau)
+%=
+%\{\theta(C,C):\tau(C)=\tau\}.
+%\]
+%The following result gives a closed-form outer region for this set.
+%
+%\begin{prop}[Closed-form bounds under a common copula]
+%\label{prop:common-copula-bounds}
+%Suppose the two systems have common continuous achievement and aptitude
+%margins, the largest achievers are compared, and \(C_1=C_2=C\), where
+%\(\tau(C)=\tau\). Put
+%\[
+%a=\frac{N_1}{N_2},\qquad b=\frac{n_1}{n_2},\qquad
+%p_U=\frac{1}{1+b},\qquad p_V=\frac{a}{1+a},\qquad
+%d_\tau=\frac{1-\tau}{4}.
+%\]
+%For \(x_+=\max(x,0)\), define
+%\[
+%\begin{array}{ll}
+%e_U=(p_U-1/2)_+, & c_U=(1/2-p_U)_+,\\
+%e_V=(p_V-1/2)_+, & c_V=(1/2-p_V)_+.
+%\end{array}
+%\]
+%Then every element of \(\Theta_{\mathrm{same}}(\tau)\) satisfies
+%\[
+%L_\tau(a,b)\leq \theta(C,C)\leq U_\tau(a,b),
+%\]
+%where
+%\[
+%\begin{aligned}
+%L_\tau(a,b)
+%&=\max\{0,\ p_U+p_V-1,\ d_\tau-c_U-c_V\},\\
+%U_\tau(a,b)
+%&=\min\{p_U,\ p_V,\ d_\tau+e_U+e_V\}.
+%\end{aligned}
+%\]
+%Consequently,
+%\[
+%\Theta_{\mathrm{same}}(\tau)
+%\subseteq [L_\tau(a,b),U_\tau(a,b)].
+%\]
+%The Fr\'echet bounds are sharp when \(a=b=1\), in which case
+%\[
+%\theta(C,C)=\frac{1-\tau}{4}.
+%\]
+%They also collapse when \(\tau=1\) and \(b\leq1\leq a\), giving
+%\[
+%\theta(C,C)=p_U+p_V-1
+%=\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}.
+%\]
+%\end{prop}
+%
+%The interval in Proposition~\ref{prop:common-copula-bounds} is a computable,
+%distribution-free outer region. Away from the two collapse cases it need not
+%equal the sharp identified set because its proof uses union and Fr\'echet
+%bounds. It nevertheless quantifies what follows from Kendall's coefficient
+%without selecting a parametric copula family.
+%
+%%For the numerical design below, \((a,b)=(5/3,2/3)\). Thus, for
+%%\(0\leq\tau\leq1\), Proposition~\ref{prop:common-copula-bounds} becomes
+%%\[
+%%\max\left\{0.225,\frac{1-\tau}{4}\right\}
+%%\leq \theta(C,C)\leq
+%%0.225+\frac{1-\tau}{4}.
+%%\]
+%
+%\subsection{Gaussian-copula specialization}
+%
+%To obtain a one-parameter sensitivity analysis, we now restrict each
+%\(C_i\) to the Gaussian copula
+%\[
+%C_{\rho_i}^{G}(u,v)
+%=
+%\Phi_{\rho_i}\{\Phi^{-1}(u),\Phi^{-1}(v)\},
+%\]
+%where \(\Phi_{\rho_i}\) is the bivariate standard normal distribution
+%function with correlation \(\rho_i\).  Its Kendall coefficient is
+%\[
+%\tau_i=\frac{2}{\pi}\arcsin(\rho_i).
+%\]
+%
+%With common continuous achievement and aptitude marginals,
+%Proposition~\ref{prop:general-copula-paradox} gives the largest-achiever formula
+%\[
+%\theta_G(\tau_1,\tau_2)
+%=
+%\int_0^1\int_0^1
+%\left[
+%u^{n_1/n_2}
+%-C_{\rho_1}^{G}
+%\left\{u^{n_1/n_2},v^{N_1/N_2}\right\}
+%\right]
+%c_{\rho_2}^{G}(u,v)\,du\,dv,
+%\]
+%where \(\rho_i=\sin(\pi\tau_i/2)\).  This integral determines the
+%theoretical curve used below.
+%
+%Two endpoints are available in closed form.  When \(\tau_1=\tau_2=1\), the
+%copulas are comonotone and
+%\[
+%\theta_G(1,1)
+%=
+%\left[
+%\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}
+%\right]_+.
+%\]
+%When \(\tau_1=\tau_2=0\), the Gaussian copulas are independence copulas, so
+%\[
+%\theta_G(0,0)
+%=
+%\frac{n_2}{n_1+n_2}\frac{N_1}{N_1+N_2}.
+%\]
+%The second expression follows from independence, not from Kendall's coefficient
+%being zero by itself.
+%
+%\subsection{Numerical validation}
+%
+%We use \((n_1,n_2,N_1,N_2)=(40,60,1000,600)\) and impose
+%\(\tau_1=\tau_2=\tau\), with
+%\[
+%\tau\in\{1,.95,.90,.75,.50,0\}.
+%\]
+%For each intermediate value, we generate two independent system pairs from
+%\[
+%A_i=\Phi^{-1}(U_i),
+%\qquad
+%B_i=\rho A_i+\sqrt{1-\rho^2}Z_i,
+%\qquad
+%V_i=\Phi(B_i),
+%\]
+%where \(U_i\) is uniform, \(Z_i\) is independently standard normal, and
+%\(\rho=\sin(\pi\tau/2)\).  We then record
+%\[
+%\mathbf 1\left\{
+%V_1^{1/N_1}>V_2^{1/N_2},\quad
+%U_1^{1/n_1}<U_2^{1/n_2}
+%\right\}.
+%\]
+%The Monte Carlo calculation uses two million draws.  The theoretical integral
+%is evaluated independently using 60-point bivariate Gauss--Hermite quadrature.
+%The endpoints \(\tau=0\) and \(1\) use the preceding closed forms.
+%
+%\begin{table}[H]
+%\centering
+%\small
+%\setlength{\tabcolsep}{5pt}
+%\begin{tabular}{rrrrr}
+%\hline
+%\(\tau\) & Lower bound & Gaussian theory & Gaussian simulation & Upper bound \\
+%\hline
+%1.00 & 0.225000 & 0.225000 & 0.225000 & 0.225000 \\
+%0.95 & 0.225000 & 0.225000 & 0.225398 & 0.237500 \\
+%0.90 & 0.225000 & 0.225040 & 0.224956 & 0.250000 \\
+%0.75 & 0.225000 & 0.231194 & 0.231172 & 0.287500 \\
+%0.50 & 0.225000 & 0.268174 & 0.267906 & 0.350000 \\
+%0.00 & 0.250000 & 0.375000 & 0.375000 & 0.475000 \\
+%\hline
+%\end{tabular}
+%\caption{Closed-form common-copula bounds and Gaussian-copula paradox
+%probabilities under equal Kendall coefficients. The simulation column is based
+%on two million Monte Carlo draws; the endpoint values use their closed forms.}
+%\label{tab:gaussian-copula-validation}
+%\end{table}
+%
+%Table \ref{tab:gaussian-copula-validation} therefore validates the Gaussian-copula calculation, and the theoretical probabilities satisfy the common-copula
+%bounds. At $\tau=0.90$, for example, Kendall's coefficient restricts the paradox probability to $[0.225,0.250]$; the Gaussian theory and simulation give $0.225040$ and $0.224956$, respectively.
+
+% Replace Section 5 through the line before \section{Empirical Illustrations}.
+% Add the entry in section5_refs.bib to the manuscript bibliography.
+\section{Sensitivity to Departures from Exact Rank Preservation}
 \label{sec:imperfect-rank-preservation}
 
-The rank-preservation assumption supplies the link between an observed order
-statistic and its latent population counterpart.  It is stronger than an
-assumption about the two marginal distributions: after both order statistics
-are transformed to uniform probability coordinates, rank preservation sets the
-two coordinates equal almost surely.  This restriction is useful because it
-identifies the paradox probability, but it is unlikely to hold exactly when
-achievement is affected by measurement error, temporary shocks, or other
-features not shared with aptitude.  We therefore study how the paradox
-probability changes when the latent and observed rank coordinates are allowed
-to be imperfectly associated.
-
-Kendall's rank correlation \citep{kendall1938new} provides a scale-free
-measure of this association. Let \((U_i,V_i)\) and \((U_i',V_i')\) be
-independent copies from system \(i\). Kendall's rank correlation is
-\[
-\tau_i
-=
-\Pr\{(U_i-U_i')(V_i-V_i')>0\}
--
-\Pr\{(U_i-U_i')(V_i-V_i')<0\}.
-\]
-Consequently, the probability that a randomly chosen pair is ordered
-differently by the observed and latent coordinates is
-\[
-\Pr\{(U_i-U_i')(V_i-V_i')<0\}=\frac{1-\tau_i}{2}.
-\]
-Thus, \(\tau_i=1\) recovers rank preservation, whereas \(\tau_i=0\) means
-that concordance and discordance are equally likely. 
+Section~\ref{sec:diffdist} identifies the paradox probability by equating
+the percentiles of paired achievement and aptitude order statistics.
+We now hold their marginal distributions fixed and vary the dependence
+between the two percentiles. This gives a sensitivity analysis for a
+specified pair of ranks. In particular, we ask how far the paradox
+probability can depart from its value under exact rank preservation.
 
 \subsection{A general copula representation}
 
-Let \(Y_{i,(j)}\) be the observed order statistic under comparison, and let
-\(X_{i,(r_{i,j})}\) be its latent population counterpart.  Under the top-selection
-interpretation, \(r_{i,j}=N_i-n_i+j\).  Define their continuous distribution
-functions
-\[
-H_i(y)=I_{j,n_i-j+1}\{F_{Y_i}(y)\},
-\qquad
-K_i(x)=I_{r_{i,j},N_i-r_{i,j}+1}\{F_{X_i}(x)\},
-\]
-and the uniform coordinates
-\[
-U_i=H_i\{Y_{i,(j)}\},
-\qquad
-V_i=K_i\{X_{i,(r_{i,j})}\}.
-\]
-Let \(C_i\) denote the copula of \((U_i,V_i)\), and assume that the two
-systems are independent.  Introduce the comparison boundaries
-\[
-g(u)=H_1\{H_2^{-1}(u)\},
-\qquad
-\ell(v)=K_1\{K_2^{-1}(v)\}.
-\]
-
-\begin{prop}[Copula representation of the paradox probability]
-\label{prop:general-copula-paradox}
-Under the preceding conditions, the paradox probability is
-\[
-\theta(C_1,C_2)
-=
-\int_{[0,1]^2}
-\left[g(u)-C_1\{g(u),\ell(v)\}\right]\,dC_2(u,v).
-\]
-If \(C_2\) has density \(c_2\), this becomes
-\[
-\theta(C_1,C_2)
-=
-\int_0^1\int_0^1
-\left[g(u)-C_1\{g(u),\ell(v)\}\right]
-c_2(u,v)\,du\,dv.
-\]
-\end{prop}
-
-\begin{proof}
-Conditional on \((U_2,V_2)=(u,v)\), the achievement comparison is equivalent
-to \(U_1<g(u)\), and the aptitude comparison is equivalent to
-\(V_1>\ell(v)\).  Hence,
+Fix observed ranks $j$ and $k$ as in Definition~\ref{def:paradox}, and
+write $j_1=j$ and $j_2=k$. The corresponding latent ranks are
+$r_{1,j}$ and $r_{2,k}$. Under selection of the top $n_i$ individuals,
+$r_{i,j_i}=N_i-n_i+j_i$. By \eqref{eq:betarepX} and \eqref{eq:betarepY},
+the order-statistic distribution functions are
 \[
 \begin{aligned}
-\Pr\{U_1<g(u),V_1>\ell(v)\}
-&=\Pr\{U_1<g(u)\}
-  -\Pr\{U_1<g(u),V_1\leq\ell(v)\}\\
-&=g(u)-C_1\{g(u),\ell(v)\}.
+ H_i(y)&=F_{Y_{i,(j_i)}}(y)
+        =I_{j_i,n_i-j_i+1}\{F_{Y_i}(y)\},\\
+ K_i(x)&=F_{X_{i,(r_{i,j_i})}}(x)
+        =I_{r_{i,j_i},N_i-r_{i,j_i}+1}\{F_X(x)\}.
 \end{aligned}
 \]
-Integrating this conditional probability with respect to the copula measure of
-\((U_2,V_2)\) gives the result.
-\end{proof}
+Define the uniform percentiles
+\[
+ U_i=H_i(Y_{i,(j_i)}),\qquad V_i=K_i(X_{i,(r_{i,j_i})}).
+\]
+We retain independence between systems and replace the equality
+$U_i=V_i$ in \eqref{eq:truepar} by a copula $C_i$ for $(U_i,V_i)$.
+The comonotone copula $C^+(u,v)=\min\{u,v\}$ recovers the original
+coupling. Write $C^-(u,v)=\{u+v-1\}^{+}$ for the countermonotone
+copula, where $z^+=\max\{z,0\}$.
 
-For a continuous copula, Kendall's coefficient satisfies
-\[
-\tau(C)=4\int_{[0,1]^2}C(u,v)\,dC(u,v)-1.
-\]
-Proposition~\ref{prop:general-copula-paradox} depends on the full copulas
-\((C_1,C_2)\), whereas \((\tau_1,\tau_2)\) supplies only two scalar
-restrictions.  Therefore, without an additional copula restriction, the
-general object determined by Kendall's coefficients is the identified set
-\[
-\Theta(\tau_1,\tau_2)
-=
-\left\{
-\theta(C_1,C_2):\tau(C_1)=\tau_1,\ \tau(C_2)=\tau_2
-\right\},
-\]
-rather than a single probability.
-\subsection{Bounds under a common copula}
+The pairing of ranks remains fixed. For example, at the maxima we
+still pair $M_i=Y_{i,(n_i)}$ with $A_i=X_{i,(N_i)}$. We allow a system
+with an unusually high $M_i$ to have a less extreme $A_i$ relative to
+its own distribution. A model in which the observed winner can have
+a different latent rank would also require a mechanism for assigning
+latent ranks to observed individuals.
 
-The identified set becomes more informative if the two systems share a
-copula. Define
+For fixed $j,k$, let $\theta_{j,k}(C_1,C_2)$ denote the probability in
+\eqref{eq:simpleparadox} under these copulas. Define
 \[
-\Theta_{\mathrm{same}}(\tau)
-=
-\{\theta(C,C):\tau(C)=\tau\}.
+ \gamma(u)=H_1\{H_2^{-1}(u)\},\qquad
+ \lambda(v)=K_1\{K_2^{-1}(v)\}.
 \]
-The following result gives a closed-form outer region for this set.
+These functions express a percentile in system~2 on the corresponding
+percentile scale in system~1.
 
-\begin{prop}[Closed-form bounds under a common copula]
-\label{prop:common-copula-bounds}
-Suppose the two systems have common continuous achievement and aptitude
-margins, the largest achievers are compared, and \(C_1=C_2=C\), where
-\(\tau(C)=\tau\). Put
-\[
-a=\frac{N_1}{N_2},\qquad b=\frac{n_1}{n_2},\qquad
-p_U=\frac{1}{1+b},\qquad p_V=\frac{a}{1+a},\qquad
-d_\tau=\frac{1-\tau}{4}.
-\]
-For \(x_+=\max(x,0)\), define
-\[
-\begin{array}{ll}
-e_U=(p_U-1/2)_+, & c_U=(1/2-p_U)_+,\\
-e_V=(p_V-1/2)_+, & c_V=(1/2-p_V)_+.
-\end{array}
-\]
-Then every element of \(\Theta_{\mathrm{same}}(\tau)\) satisfies
-\[
-L_\tau(a,b)\leq \theta(C,C)\leq U_\tau(a,b),
-\]
+\begin{prop}[Copula representation and attainable range]
+\label{prop:general-copula-paradox}
+For independent systems with the continuous margins above,
+\begin{equation}\label{eq:copula-paradox}
+ \theta_{j,k}(C_1,C_2)
+ =\int_{[0,1]^2}
+ \left[\gamma(u)-C_1\{\gamma(u),\lambda(v)\}\right]\,dC_2(u,v).
+\end{equation}
+Increasing either copula pointwise, with the other held fixed, cannot
+increase the paradox probability. With unrestricted copulas the
+attainable probabilities form the interval $[\theta_{\min},\theta_{\max}]$,
 where
 \[
 \begin{aligned}
-L_\tau(a,b)
-&=\max\{0,\ p_U+p_V-1,\ d_\tau-c_U-c_V\},\\
-U_\tau(a,b)
-&=\min\{p_U,\ p_V,\ d_\tau+e_U+e_V\}.
+ \theta_{\min}
+ &=\theta_{j,k}(C^+,C^+)
+   =\int_0^1\{\gamma(u)-\lambda(u)\}^{+}\,du,\\
+ \theta_{\max}
+ &=\theta_{j,k}(C^-,C^-)
+   =\int_0^1\min\{\gamma(u),1-\lambda(1-u)\}\,du.
 \end{aligned}
-\]
-Consequently,
-\[
-\Theta_{\mathrm{same}}(\tau)
-\subseteq [L_\tau(a,b),U_\tau(a,b)].
-\]
-The Fr\'echet bounds are sharp when \(a=b=1\), in which case
-\[
-\theta(C,C)=\frac{1-\tau}{4}.
-\]
-They also collapse when \(\tau=1\) and \(b\leq1\leq a\), giving
-\[
-\theta(C,C)=p_U+p_V-1
-=\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}.
 \]
 \end{prop}
 
-The interval in Proposition~\ref{prop:common-copula-bounds} is a computable,
-distribution-free outer region. Away from the two collapse cases it need not
-equal the sharp identified set because its proof uses union and Fr\'echet
-bounds. It nevertheless quantifies what follows from Kendall's coefficient
-without selecting a parametric copula family.
+Thus exact percentile matching gives the smallest paradox probability
+among couplings of the specified order statistics. In particular,
+write $\theta_n(C_1,C_2)=\theta_{n_1,n_2}(C_1,C_2)$ when
+$r_{i,n_i}=N_i$. Then $\theta_n(C^+,C^+)=\theta_n$ in
+\eqref{eq:main-decomp}, even when the achievement distributions differ.
+The integral in \eqref{eq:copula-paradox} uses the copula measure and
+therefore includes singular copulas.
 
-%For the numerical design below, \((a,b)=(5/3,2/3)\). Thus, for
-%\(0\leq\tau\leq1\), Proposition~\ref{prop:common-copula-bounds} becomes
+\subsection{Bounds under a common copula}
+
+We use Kendall's rank correlation \citep{kendall1938new} to describe
+the dependence within each system. For an independent copy
+$(U_i',V_i')$ of $(U_i,V_i)$, define
+\[
+ \tau_i=\tau(C_i)
+ =1-2\Prob\{(U_i-U_i')(V_i-V_i')<0\}.
+\]
+The discordance probability $(1-\tau_i)/2$ compares two independent
+realizations of the same pair of order statistics. It does not measure
+the fraction of individuals who exchange ranks within a realized system.
+Since aptitude is latent, we treat $\tau_i$ as a sensitivity parameter.
+
+For fixed margins, the set of probabilities compatible with specified
+coefficients is
+\[
+ \Theta_{j,k}(\tau_1,\tau_2)=
+ \{\theta_{j,k}(C_1,C_2):\tau(C_i)=\tau_i,\ i=1,2\}.
+\]
+Pointwise bounds for a copula with a specified Kendall coefficient
+are available from \citet[Theorem~2]{nelsen2001bounds}. Here both the
+integrand and the integrating measure in \eqref{eq:copula-paradox}
+depend on the unknown copulas. We obtain bounds directly by comparing
+events under the additional assumption $C_1=C_2=C$. This assumption
+is stronger than $\tau_1=\tau_2$.
+
+Let $p=\int_0^1\gamma(u)\,du$ and $q=\int_0^1\lambda(v)\,dv$ be the
+probabilities that system~2 wins the achievement and aptitude
+comparisons, respectively. Put $d_\tau=(1-\tau)/4$ and define
+\[
+\begin{aligned}
+ e_U&=\int_0^1\{\gamma(u)-u\}^{+}\,du,&
+ c_U&=\int_0^1\{u-\gamma(u)\}^{+}\,du,\\
+ e_V&=\int_0^1\{v-\lambda(v)\}^{+}\,dv,&
+ c_V&=\int_0^1\{\lambda(v)-v\}^{+}\,dv .
+\end{aligned}
+\]
+The $e$ terms measure the probabilities added to the two comparisons
+when their thresholds change from the identity to $\gamma$ and
+$\lambda$. The $c$ terms measure the probabilities removed.
+
+\begin{prop}[Bounds under a common copula]
+\label{prop:common-copula-bounds}
+Suppose $C_1=C_2=C$ with $\tau(C)=\tau$. Then
+\begin{equation}\label{eq:copula-outer}
+\begin{aligned}
+ L_\tau&\le\theta_{j,k}(C,C)\le U_\tau,\\
+ L_\tau&=\max\{\theta_{\min},\,d_\tau-c_U-c_V\},\\
+ U_\tau&=\min\{\theta_{\max},\,d_\tau+e_U+e_V\}.
+\end{aligned}
+\end{equation}
+In particular, if $\gamma(u)=\lambda(u)=u$ for all $u$, then
+$\theta_{j,k}(C,C)=d_\tau$.
+\end{prop}
+
+The interval in \eqref{eq:copula-outer} contains all probabilities
+compatible with the common copula restriction. Its endpoints need
+not be attainable at a specified $\tau$. In contrast, the endpoints
+in Proposition~\ref{prop:general-copula-paradox} are attainable when
+$\tau$ is unrestricted. Since $\theta_{\min}\ge\max\{0,p-q\}$ and
+$\theta_{\max}\le\min\{p,1-q\}$, \eqref{eq:copula-outer} also respects
+the Fr\'echet bounds on the intersection of the two comparison events.
+
+\paragraph{Maxima under identical achievement distributions.}
+Let $a_n=N_1/N_2$ as in Section~\ref{sec:diffdist} and put $b_n=n_1/n_2$.
+For $F_{Y_1}=F_{Y_2}$, the boundaries and probabilities reduce to
+\[
+ \gamma(u)=u^{b_n},\quad \lambda(v)=v^{a_n},\quad
+ p=p_n=\frac{n_2}{n_1+n_2},\quad q=q_n=\frac{N_2}{N_1+N_2}.
+\]
+Each boundary stays on one side of the identity, so
+\[
+\begin{aligned}
+ e_U&=(p_n-1/2)^+,& c_U&=(1/2-p_n)^+,\\
+ e_V&=(1/2-q_n)^+,& c_V&=(q_n-1/2)^+.
+\end{aligned}
+\]
+Replacing $\theta_{\min}$ and $\theta_{\max}$ in
+\eqref{eq:copula-outer} by $(p_n-q_n)^+$ and $\min\{p_n,1-q_n\}$
+gives closed-form outer bounds. At $a_n=b_n=1$ the probability is
+exactly $(1-\tau)/4$. At $\tau=1$, $C=C^+$ and the probability equals
+$\theta_{0,n}=(p_n-q_n)^+$ for every design.
+
+If $b_n\le1\le a_n$, the closed-form bounds simplify to
+\begin{equation}\label{eq:copula-sensitive}
+ \max\{\theta_{0,n},d_\tau\}\le\theta_n(C,C)
+ \le\min\{p_n,1-q_n,\theta_{0,n}+d_\tau\}.
+\end{equation}
+In this setting a reduction of $\tau$ from $1$ to $0.90$ can increase
+the paradox probability by at most $0.025$ under any common copula.
+The bound concerns an absolute change in probability.
+
+\subsection{Sensitivity under a Gaussian copula}
+\label{subsec:matched-copulas}
+
+We use Gaussian copula to compare in which the observed and latent percentiles can differ. The Gaussian copula gives a continuous distribution of the latent percentile conditional on the observed percentile for $|\rho|<1$. 
+
+\paragraph{Gaussian copula.}
+For $|\rho|<1$, let
+\[
+ C_\rho^G(u,v)=\Phi_\rho\{\Phi^{-1}(u),\Phi^{-1}(v)\},
+ \qquad \rho=\sin(\pi\tau/2),
+\]
+where $\Phi_\rho$ is the bivariate standard normal distribution
+function with correlation $\rho$. For maxima with identical achievement
+distributions, \eqref{eq:copula-paradox} gives
+\[
+ \theta_n(C_\rho^G,C_\rho^G)=
+ \int_{[0,1]^2}
+ \left[u^{b_n}-C_\rho^G\{u^{b_n},v^{a_n}\}\right]\,dC_\rho^G(u,v).
+\]
+At $\tau=0$ the Gaussian copula is the independence copula
+$\Pi(u,v)=uv$, giving $p_n(1-q_n)$. At $\tau=1$ we use $C^+$ directly.
+
+%\paragraph{Mixture of the two diagonal copulas.}
+%Let $w_\tau=(1+\tau)/2$ and define
 %\[
-%\max\left\{0.225,\frac{1-\tau}{4}\right\}
-%\leq \theta(C,C)\leq
-%0.225+\frac{1-\tau}{4}.
+% C_\tau^{\mathrm{mix}}=w_\tau C^++(1-w_\tau)C^-.
 %\]
+%Given $U_i$, set $V_i=U_i$ with probability $w_\tau$ and
+%$V_i=1-U_i$ otherwise, independently across systems.
+%This copula also has Kendall coefficient $\tau$. It serves as a
+%sensitivity example in which most percentiles can agree exactly while
+%a small fraction differ substantially.
+%
+%\paragraph{An exact example of nonidentification.}
+%Take $a_n=b_n=2$ and $\tau=0$. Both systems use the same copula
+%within each of the following two models, yet
+%\[
+% \theta_n(\Pi,\Pi)=\frac{2}{9},
+% \qquad
+% \theta_n(C_0^{\mathrm{mix}},C_0^{\mathrm{mix}})
+%   =\frac{5}{16}-\frac{\sqrt{2}}{12}.
+%\]
+%Thus even under a common copula, a given Kendall coefficient can
+%correspond to different paradox probabilities. The supplementary
+%proofs derive both calibrations and the two exact values.
+%
+%\subsection{Numerical comparison}
+%\label{subsec:copula-numerics}
+%
+%Consider $(n_1,n_2,N_1,N_2)=(40,60,1000,600)$ with identical achievement
+%distributions. Here $a_n=5/3$, $b_n=2/3$, $p_n=0.600$ and $q_n=0.375$.
+%Exact rank preservation gives $\theta_{0,n}=0.225$.
+%Table~\ref{tab:gaussian-copula-validation} compares the two models
+%at the same values of $\tau$ using the bounds in
+%\eqref{eq:copula-sensitive}. Supplementary Section~\ref{sup:copula-checks}
+%describes the integration and independent simulation checks.
+%
+%\begin{table}[H]
+%\centering
+%\small
+%\setlength{\tabcolsep}{6pt}
+%\begin{tabular}{rrrrr}
+%\hline
+%$\tau$ & Lower bound & Gaussian & Mixture & Upper bound\\
+%\hline
+%1.00 & 0.225000 & 0.225000 & 0.225000 & 0.225000\\
+%0.95 & 0.225000 & 0.225000 & 0.232518 & 0.237500\\
+%0.90 & 0.225000 & 0.225040 & 0.240117 & 0.250000\\
+%0.75 & 0.225000 & 0.231194 & 0.263403 & 0.287500\\
+%0.50 & 0.225000 & 0.268174 & 0.303841 & 0.350000\\
+%0.00 & 0.250000 & 0.375000 & 0.390821 & 0.475000\\
+%\hline
+%\end{tabular}
+%\caption{Paradox probabilities for maxima under two common copulas
+%with matched Kendall coefficients. The last column gives a common
+%upper bound. Entries are rounded to six decimal places.}
+%\label{tab:gaussian-copula-validation}
+%\end{table}
+%
+%At $\tau=0.90$, both models assign probability $0.05$ to discordance
+%between independent realizations. The increase over exact rank
+%preservation is about $0.004$ percentage points under the Gaussian
+%copula and $1.512$ percentage points under the mixture. The common
+%coefficient limits the increase to $2.5$ percentage points in this
+%design. The much smaller Gaussian increase depends on how the
+%departures from percentile matching are distributed.
+%
+%The decomposition in Section~\ref{sec:diffdist} explains the source
+%of the difference. For any pair of copulas, let
+%$R_n(C_1,C_2)=\Prob(A_2>A_1,M_2<M_1)$ under that coupling. Partitioning
+%the two comparisons gives
+%\[
+% \theta_n(C_1,C_2)=p_n-q_n+R_n(C_1,C_2).
+%\]
+%Both marginal probabilities remain fixed. Here $p_n-q_n=0.225$,
+%so the entire difference between the two models comes from the
+%probability of the opposite reversal. At $\tau=0.90$, this probability
+%is approximately $0.000040$ under the Gaussian copula and $0.015117$
+%under the mixture.
 
-\subsection{Gaussian-copula specialization}
+\subsection{Numerical comparison}
+\label{subsec:copula-numerics}
 
-To obtain a one-parameter sensitivity analysis, we now restrict each
-\(C_i\) to the Gaussian copula
-\[
-C_{\rho_i}^{G}(u,v)
-=
-\Phi_{\rho_i}\{\Phi^{-1}(u),\Phi^{-1}(v)\},
-\]
-where \(\Phi_{\rho_i}\) is the bivariate standard normal distribution
-function with correlation \(\rho_i\).  Its Kendall coefficient is
-\[
-\tau_i=\frac{2}{\pi}\arcsin(\rho_i).
-\]
-
-With common continuous achievement and aptitude marginals,
-Proposition~\ref{prop:general-copula-paradox} gives the largest-achiever formula
-\[
-\theta_G(\tau_1,\tau_2)
-=
-\int_0^1\int_0^1
-\left[
-u^{n_1/n_2}
--C_{\rho_1}^{G}
-\left\{u^{n_1/n_2},v^{N_1/N_2}\right\}
-\right]
-c_{\rho_2}^{G}(u,v)\,du\,dv,
-\]
-where \(\rho_i=\sin(\pi\tau_i/2)\).  This integral determines the
-theoretical curve used below.
-
-Two endpoints are available in closed form.  When \(\tau_1=\tau_2=1\), the
-copulas are comonotone and
-\[
-\theta_G(1,1)
-=
-\left[
-\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}
-\right]_+.
-\]
-When \(\tau_1=\tau_2=0\), the Gaussian copulas are independence copulas, so
-\[
-\theta_G(0,0)
-=
-\frac{n_2}{n_1+n_2}\frac{N_1}{N_1+N_2}.
-\]
-The second expression follows from independence, not from Kendall's coefficient
-being zero by itself.
-
-\subsection{Numerical validation}
-
-We use \((n_1,n_2,N_1,N_2)=(40,60,1000,600)\) and impose
-\(\tau_1=\tau_2=\tau\), with
-\[
-\tau\in\{1,.95,.90,.75,.50,0\}.
-\]
-For each intermediate value, we generate two independent system pairs from
-\[
-A_i=\Phi^{-1}(U_i),
-\qquad
-B_i=\rho A_i+\sqrt{1-\rho^2}Z_i,
-\qquad
-V_i=\Phi(B_i),
-\]
-where \(U_i\) is uniform, \(Z_i\) is independently standard normal, and
-\(\rho=\sin(\pi\tau/2)\).  We then record
-\[
-\mathbf 1\left\{
-V_1^{1/N_1}>V_2^{1/N_2},\quad
-U_1^{1/n_1}<U_2^{1/n_2}
-\right\}.
-\]
-The Monte Carlo calculation uses two million draws.  The theoretical integral
-is evaluated independently using 60-point bivariate Gauss--Hermite quadrature.
-The endpoints \(\tau=0\) and \(1\) use the preceding closed forms.
+Consider $(n_1,n_2,N_1,N_2)=(40,60,1000,600)$ with identical achievement
+distributions. Here $a_n=5/3$, $b_n=2/3$, $p_n=0.600$, and $q_n=0.375$.
+Exact rank preservation gives $\theta_{0,n}=0.225$.
+Table~\ref{tab:gaussian-copula-validation} reports the paradox probability
+for maxima under the Gaussian copula at several values of Kendall's
+$\tau$, together with the bounds in \eqref{eq:copula-sensitive}.
+Supplementary Section~\ref{sup:copula-checks} describes the numerical
+integration and independent simulation checks.
 
 \begin{table}[H]
 \centering
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{rrrrr}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrr}
 \hline
-\(\tau\) & Lower bound & Gaussian theory & Gaussian simulation & Upper bound \\
+$\tau$ & Lower bound & Gaussian & Upper bound\\
 \hline
-1.00 & 0.225000 & 0.225000 & 0.225000 & 0.225000 \\
-0.95 & 0.225000 & 0.225000 & 0.225398 & 0.237500 \\
-0.90 & 0.225000 & 0.225040 & 0.224956 & 0.250000 \\
-0.75 & 0.225000 & 0.231194 & 0.231172 & 0.287500 \\
-0.50 & 0.225000 & 0.268174 & 0.267906 & 0.350000 \\
-0.00 & 0.250000 & 0.375000 & 0.375000 & 0.475000 \\
+1.00 & 0.225000 & 0.225000 & 0.225000\\
+0.95 & 0.225000 & 0.225000 & 0.237500\\
+0.90 & 0.225000 & 0.225040 & 0.250000\\
+0.75 & 0.225000 & 0.231194 & 0.287500\\
+0.50 & 0.225000 & 0.268174 & 0.350000\\
+0.00 & 0.250000 & 0.375000 & 0.475000\\
 \hline
 \end{tabular}
-\caption{Closed-form common-copula bounds and Gaussian-copula paradox
-probabilities under equal Kendall coefficients. The simulation column is based
-on two million Monte Carlo draws; the endpoint values use their closed forms.}
+\caption{Paradox probabilities for maxima under the Gaussian copula
+at selected values of Kendall's $\tau$. Entries are rounded to six
+decimal places.}
 \label{tab:gaussian-copula-validation}
 \end{table}
 
-Table \ref{tab:gaussian-copula-validation} therefore validates the Gaussian-copula calculation, and the theoretical probabilities satisfy the common-copula
-bounds. At $\tau=0.90$, for example, Kendall's coefficient restricts the paradox probability to $[0.225,0.250]$; the Gaussian theory and simulation give $0.225040$ and $0.224956$, respectively.
+In this design, the paradox probability under the Gaussian copula is
+insensitive to small departures from exact rank agreement between
+the observed achievement order statistic and its paired latent
+talent. At $\tau=0.95$, the probability is unchanged to six decimal
+places. At $\tau=0.90$, it increases from $0.225000$ to $0.225040$,
+a difference of only $0.004$ percentage points. The increase becomes
+larger as rank agreement weakens, reaching about $4.32$ percentage
+points at $\tau=0.50$.
+
+The decomposition in Section~\ref{sec:diffdist} explains the small
+increase near $\tau=1$. Let $C_\tau$ denote the Gaussian copula with
+Kendall's coefficient $\tau$. Then
+\[
+  \theta_n(C_\tau,C_\tau)
+  = p_n-q_n+R_n(C_\tau,C_\tau)
+  = 0.225+R_n(C_\tau,C_\tau),
+\]
+where $R_n(C_\tau,C_\tau)=\Prob(A_2>A_1,M_2<M_1)$ is the probability
+of the opposite reversal under this coupling. At $\tau=0.90$,
+this probability is approximately $0.000040$, so it contributes
+very little to the paradox probability.
 
 \section{Empirical Illustrations}
 
@@ -882,14 +1571,15 @@ We treat the 2023 season as system~1 and each season from 1871--2022 as system~2
 
 \begin{figure}[t!]
 \begin{center}
-	\includegraphics[scale=0.75]{paradox-prob-results.png}
+	\includegraphics[scale=0.75]{MLB_2023_plugin.png}
 \end{center}
-\caption{Comparison of estimated paradox probabilities and empirical exceedance rates relative to the 2023 season, based on data from 1871--2022. The blue line shows plug-in paradox probability estimates from Theorem~\ref{theorem:normalgeneral}.The dashed black line shows a smoothed empirical exceedance rate, where a season is counted as an exceedance if its league-leading batting average exceeded Luis Arraez's 2023 batting average.}
+\caption{Comparison of estimated paradox probabilities and empirical empirical reversal-rate relative to the 2023 season, based on data from 1871--2022. The solid blue curve represents the plug-in estimate obtained by substituting the estimated seasonal means and standard deviations into the Gaussian representation in Theorem~\ref{theorem:normalgeneral}, with consistency established under the conditions of Theorem~\ref{theorem:plugin}. The dashed orange curve represents the empirical estimate of the paradox probability, obtained by comparing recorded batting averages and inferred aptitude rankings under exact rank preservation. To facilitate comparison of long-term temporal patterns, both curves are smoothed using centered 11-year moving averages, incorporating all available seasons within five years of each indicated season.}
 \label{Fig:paradox-prob-results}
 \end{figure}
 
-
 For comparison, we compute an empirical exceedance indicator for each historical season, taking the value one if that season's league-leading batting average exceeded Luis Arraez's 2023 batting average and zero otherwise; the dashed curve in Figure~\ref{Fig:paradox-prob-results} is a smoothed version of these season-level exceedance indicators. Figure~\ref{Fig:paradox-prob-results} shows that the estimated paradox probabilities reproduce the broad temporal decline in these empirical exceedance patterns across eras, indicating that the proposed framework captures structural differences in competitive depth and measurement environment rather than merely reproducing descriptive trends. In particular, the framework provides a probabilistic explanation for why Luis Arraez's 2023 batting average may appear modest under raw historical comparison while nevertheless corresponding to unusually high latent aptitude after accounting for population depth and contextual variation. Under Full House Modeling, Arraez's 2023 season ranks 68th all-time among full-time batters after adjustment \citep{yan2025comparing, fullhouse2025}, compared with a raw observed rank of 341. This gap illustrates how cross-context comparisons based solely on observed outcomes can induce substantial latent-observed ranking reversals, precisely the phenomenon quantified by the paradox probability.
+
+Figure~\ref{Fig:paradox-prob-results} compares the estimated paradox probabilities obtained from Theorem~\ref{theorem:normalgeneral} with empirical reversal rates based on observed batting averages and inferred aptitude rankings. Both series exhibit broadly similar temporal patterns, including a pronounced decline during the mid-twentieth century and a subsequent increase around the turn of the twenty-first century. The correlation between the two smoothed series is 0.889. Across all 152 historical seasons, the mean estimated paradox probability is 61.62\%, compared with an empirical reversal rate of 66.45\%. Figure~\ref{Fig:paradox-prob-results} shows that the estimated paradox probabilities reproduce the broad temporal decline in these empirical reversal rates across eras, indicating that the proposed framework captures structural differences in competitive depth and measurement environment rather than merely reproducing descriptive trends. In particular, the framework provides a probabilistic explanation for why Luis Arraez's 2023 batting average may appear modest under raw historical comparison while nevertheless corresponding to unusually high latent aptitude after accounting for population depth and contextual variation. Under Full House Modeling, Arraez's 2023 season ranks 68th all-time among full-time batters after adjustment \citep{yan2025comparing, fullhouse2025}, compared with a raw observed rank of 341. This gap illustrates how cross-context comparisons based solely on observed outcomes can induce substantial latent-observed ranking reversals, precisely the phenomenon quantified by the paradox probability.
 
 
 \section{Discussion}
@@ -904,6 +1594,10 @@ In this way, baseball served as an ideal proving ground for the Full House frame
 We derive closed-form expressions for paradox probabilities under Full House data generating models in two regimes: (i) when observed achievements are iid, and (ii) when context-specific summaries are independent normals with distinct means and variances. The probability rises with population-size asymmetry (large $N_1$, small $N_2$) and sampling asymmetry (small $n_1$, large $n_2$). Moreover, for a fixed population-size ratio $N_2/N_1$, the paradox probability is unchanged by proportional rescaling of the $(N_1,N_2)$ in the regimes studied. We also develop bounds for more general settings and show that, when observed achievement is normal, plug-in estimators yield reliable paradox-probability estimates. A notable feature of the framework is that, in several settings, paradox probabilities depend only on order-statistic structure and sampling geometry, rendering both latent aptitude and achievement distributions structural nuisance components.
 
 The copula analysis in Section~\ref{sec:imperfect-rank-preservation} relaxes exact rank preservation while retaining uniform latent and observed rank coordinates. It shows that Kendall's coefficient alone determines an identified set rather than a unique paradox probability. Under a common copula, we derive closed-form outer bounds that are sharp in two important cases. The Gaussian specialization provides a computable sensitivity path within those bounds. Extensions to probabilistic selection, heterogeneous latent aptitude distributions, and uncertainty in the population sizes remain important. Likewise, while the present paper studies pairwise paradox probabilities, broader ranking-level functionals may also be of interest.
+
+Proposition~\ref{prop:general-copula-paradox} gives exact percentile matching a second interpretation. For independent systems with fixed margins and paired ranks, it yields the smallest possible reversal probability. In the design of Table~\ref{tab:gaussian-copula-validation}, reducing Kendall's $\tau$ from $1$ to $0.90$ increases the Gaussian copula probability from $0.225000$ to $0.225040$. The upper bound for a common copula at $\tau=0.90$ is $0.250$. The much smaller increase under the Gaussian copula illustrates why it is useful to report both the model estimate and the bound.
+
+The baseball application illustrates the distinction between an observed comparison and a reversal. Of the 152 historical batting leaders, 107 exceeded the 2023 leader's batting average and 101 of those also had a lower inferred aptitude percentile. The resulting rate of $66.45\%$ uses the recorded 2023 performance. The mean plug-in probability of $61.62\%$ averages over both seasonal maxima. The two series share fitted distributions, so their similar temporal patterns provide a descriptive comparison and cannot independently validate the latent ordering.
 
 Beyond baseball, the aptitude-achievement paradox has potential implications for educational evaluation, admissions, and other cross-context comparisons. When individuals are compared across institutions or environments of differing selectivity, observed performance metrics may systematically misrepresent underlying aptitude because of differences in population depth, selection mechanisms, and measurement conditions. Unlike standard latent ability or ranking models, which estimate scores or adjusted ranks within an observed comparison set, the proposed framework treats the probability of cross-context reversal itself as the inferential target. Under the framework of Full House Model, this probability admits distribution-free formulas and computable Gaussian representations, revealing how population depth, sampling fractions, and measurement environments jointly determine reversal risk. By formalizing aptitude-achievement reversals as an estimable probabilistic quantity, this framework developed here provides a way to quantify such latent-observed ranking reversals under explicit assumptions on selection and measurement processes. More broadly, the results show how population structure, selective observation, and measurement environment can jointly shape cross-context comparisons based solely on observed outcomes.
 

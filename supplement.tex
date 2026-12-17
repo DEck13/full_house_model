@@ -137,7 +137,7 @@ $$
 \psi_j(x) = F_{Y_{(j)}}^{-1}\!\big(F_{X_{(r_j)}}(x)\big)
 	\quad \text{for } F_{X_{(r_j)}}\text{-a.e. } x.
 $$
-Thus, the strictly increasing coupling is unique up to null sets. The representation holds for each observed rank $j$, and uniqueness implies that the joint distribution of $(X,Y)$ coincides with that induced by the Full House Model.
+Thus, for the specified observed rank $j$, the strictly increasing coupling between the two order statistics is unique up to null sets and coincides with the coupling in Definition~\ref{def:fhm}.
 \end{proof}
 
 
@@ -346,371 +346,931 @@ $f(x)>0$ for every $x\in(0,1)$, which establishes the required
 beta-function inequality.
 \end{proof}
 
+%
+%
+%%%%% Proof of Proposition 4.2
+%\subsection{Proof of Proposition~\ref{prop:weakstodom}}
+%
+%\begin{proof}
+%Let $Z_i=F_{Y_i}(M_i)$. Independence of the systems gives independent
+%$Z_i$ with $\Prob(Z_i\le u)=u^{n_i}$, $0\le u\le1$.
+%The rank-preserving coupling gives
+%$F_X(A_i)^{N_i}=Z_i^{n_i}$. Thus, with
+%$\lambda=n_2N_1/(n_1N_2)$ and $G(u)=F_{Y_1}(F_{Y_2}^{-1}(u))$,
+%\[
+% \{A_1>A_2,M_1<M_2\}
+% =\{Z_2^\lambda<Z_1<G(Z_2)\}
+% \quad\text{almost surely}.
+%\]
+%Conditioning on $Z_2$ gives $\theta_n=\mathcal T(G)$, where
+%\[
+% \mathcal T(g)=n_2\int_0^1
+%     \{g(u)^{n_1}-u^{n_2N_1/N_2}\}^{+} u^{n_2-1}\,du .
+%\]
+%The positive part accounts for an empty interval whenever
+%$g(u)\le u^\lambda$. For the identity function $g_0(u)=u$ the powers
+%have the same ordering throughout $(0,1)$, so
+%\[
+% \mathcal T(g_0)=
+% \left\{\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}\right\}^{+}
+% =\theta_{0,n}.
+%\]
+%
+%Since $\mathcal T$ is nondecreasing under pointwise ordering,
+%a more precise pair of bounds is
+%\[
+% \mathcal T\bigl(u\mapsto \{u-\delta_-\}^{+}\bigr)
+% \le\theta_n\le
+% \mathcal T\bigl(u\mapsto\min\{1,u+\delta_+\}\bigr).
+%\]
+%To obtain \eqref{eq:paradox2}, compare the event above with the
+%baseline event $\{Z_2^\lambda<Z_1<Z_2\}$. A gain requires
+%$0\le Z_1-Z_2\le\delta_+$, and a loss requires
+%$0\le Z_2-Z_1\le\delta_-$. For $0\le t<1$, the density of
+%$Z_1-Z_2$ at $t$ is
+%\[
+% f(t)=n_1n_2\int_t^1 z^{n_1-1}(z-t)^{n_2-1}\,dz
+% \le n_1n_2\int_0^1 z^{n_1+n_2-2}\,dz=C_{n_1,n_2}.
+%\]
+%Interchanging the indices yields $f(-t)\le C_{n_1,n_2}$. Integration over
+%the two intervals therefore gives
+%$-C_{n_1,n_2}\delta_-\le\theta_n-\theta_{0,n}\le C_{n_1,n_2}\delta_+$.
+%Finally, $0\le\theta_n\le\Prob(A_1>A_2)=N_1/(N_1+N_2)$ by exchangeability of
+%the pooled latent aptitudes.
+%
+%For the upper-tail bounds, restrict the event comparison to
+%$\{M_2\ge x_0\}$. On this event the gain and loss probabilities
+%are bounded by $C_{n_1,n_2}\delta_+(x_0)$ and
+%$C_{n_1,n_2}\delta_-(x_0)$, respectively. On its complement either
+%probability is at most $\Prob(M_2<x_0)=H_2(x_0)$. Combining the two
+%regions proves the assertions.
+%\end{proof}
+%
+%
+%%\begin{proof}
+%%First, in combination with the Definition \ref{def:stodom} and the assumption $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, we have 
+%%$$
+%%  F_{Y_1}(x)^{\frac{n_1}{N_1}} \geq F_{Y_2}(x)^{\frac{n_2}{N_2}} 
+%% \implies  
+%% x \geq F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right).
+%%$$ 
+%%By applying the Equation \ref{eq:pararep2} from the Lemma \ref{lemma:rep} we have 
+%%\begin{align*}
+%%	&\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) 
+%%	= \Prob\left( g_{n_1,n_2}\left(Y_{2,(n_2)}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right) \\
+%%	&\qquad = \Prob\left( F_{Y_1}^{-1}\left(F_{Y_2}(Y_{2,(n_2)})^{\frac{n_2N_1}{N_2n_1}}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right) \\
+%%	&\qquad = \int_{-\infty}^{+\infty} \int_{F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right)}^{x} d F_{Y_1, (n_1)}(y) d F_{Y_2, (n_2)}(x) \\
+%%	&\qquad = \int_{-\infty}^{+\infty} F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}d F_{Y_2, (n_2)}(x)\\
+%%	&\qquad = \int_0^1 F_{Y_1}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt. 
+%%\end{align*}
+%%Based on the Definition \ref{def:stodom}, we have
+%%\begin{align*}
+%%	&\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) 
+%%	= \int_0^1 F_{Y_1}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt \\
+%%	&\qquad \geq \int_0^1 F_{Y_2}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt \\
+%%	&\qquad = \frac{n_2}{n_1+n_2} - \frac{N_2}{N_1+N_2},
+%%\end{align*}
+%%and
+%%\begin{align*}
+%%	&\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) 
+%%	= \int_0^1 F_{Y_1}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt \\
+%%	&\qquad \leq \int_0^1 \left(t^{1/n_2} + \varepsilon\right)^{n_1} - t^{\frac{N_1}{N_2}} dt\\
+%%	&\qquad = n_2\sum_{i=0}^{n_1} \frac{{n_1 \choose i}\varepsilon^i}{n_1+n_2-i}- \frac{N_2}{N_1 + N_2}.
+%%\end{align*}
+%%\end{proof}
+%
+%\subsection{Proof of Lemma~\ref{lemma:Rbound}}
+%\begin{proof}
+%Recall that $U_i=H_i(M_i)=F_X(A_i)^{N_i}$ and $a_n=N_1/N_2$.
+%Given $M_2=x$, system~1 wins on achievement and loses on aptitude
+%precisely when $H_1(x)<U_1<H_2(x)^{a_n}$, up to null sets.
+%Independence and uniformity give the conditional probability
+%$\{H_2(x)^{a_n}-H_1(x)\}^{+}$. Under the stated inequality,
+%$H_1(x)\ge H_2(x)^{a_n}$ for $x\ge x_0$. Thus
+%\[
+% 0\le R_n\le \int_{(-\infty,x_0)}H_2(x)^{a_n}\,dH_2(x)
+% =\int_0^{H_2(x_0)}u^{a_n}\,du
+% =\frac{F_{Y_2}(x_0)^{n_2(1+a_n)}}{1+a_n}.
+%\]
+%As $a_n>0$, this bound is at most $F_{Y_2}(x_0)^{n_2}$, proving
+%exponential decay for a fixed threshold with $F_{Y_2}(x_0)<1$.
+%\end{proof}
+%
+%
+%%%%% Proof of Theorem 4.3
+%\subsection{Proof of Theorem~\ref{theorem:normalgeneral}}
+%
+%\begin{proof}
+%Equation \ref{eq:pararep2} from Lemma \ref{lemma:rep} yields
+%\begin{align*}
+%	g_{n_1, n_2}(x) = F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right) = \Phi^{-1}\left(\Phi\left(\frac{x-\mu_2}{\sigma_2}\right)^\frac{n_2N_1}{N_2n_1}\right)\sigma_1 +\mu_1.
+%\end{align*}
+%Let $A$ and $R$ be as defined, respectively, in \eqref{eq:A} and \eqref{eq:remainder}. We have,
+%\begin{align*}
+%  &\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = \Prob\left( g_{n_1,n_2}\left(Y_{2,(n_2)}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right)\\
+%	&\qquad= \Prob\left( F_{Y_1}^{-1}\left(F_{Y_2}(Y_{2,(n_2)})^{\frac{n_2N_1}{N_2n_1}}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right)\\
+%	&\qquad= \int_A \int_{F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right)}^{x} d F_{Y_1, (n_1)}(y) d F_{Y_2, (n_2)}(x)\\	
+%	&\qquad= \int_{A}\left[ F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) \\
+%	&\qquad= \int_{-\infty}^{\infty} \left[F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) - \int_{A^c} \left[F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) \\
+%	&\qquad= \int_{-\infty}^{\infty}\left[ F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) + R.
+%\end{align*}
+%We continue with the left-hand side of the last equality,	
+%\begin{align*}
+%&\int_{-\infty}^{\infty} \left[ F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}} \right] d F_{Y_2,(n_2)}(x) 
+%= \int_0^1 \left[ F_{Y_1}\!\left( F_{Y_2}^{-1}(t^{1/n_2}) \right)^{n_1} - t^{N_1/N_2} \right] dt\\[6pt]
+%&\qquad= \int_{0}^{1} \left( \Phi\!\left(\frac{\Phi^{-1}(t^{1/n_2})\sigma_2 + \mu_2 - \mu_1}{\sigma_1}\right) \right)^{n_1} \, dt \;-\; \frac{N_2}{N_1 + N_2} \\[6pt]
+%&\qquad= \int_{-\infty}^{+\infty} 
+%\Phi\!\left(\frac{\sigma_2 x + \mu_2 - \mu_1}{\sigma_1}\right)^{n_1} 
+%\left( n_2 \Phi(x)^{n_2-1} \phi(x) \right)\, dx \;-\; \frac{N_2}{N_1 + N_2} \\[8pt]
+%&\qquad= n_2 \int_{-\infty}^{+\infty}
+%\Prob\!\left(
+%\begin{array}{l}
+%Z_{1,1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\, \dots,\,
+%Z_{1,n_1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\\[3pt]
+%Z_{2,1}-X \le 0,\, \dots,\, Z_{2,n_2-1}-X \le 0
+%\end{array}
+%\;\middle|\; X=x \right)
+%\phi(x)\, dx \\ 
+%&\qquad\qquad\;-\; \frac{N_2}{N_1 + N_2} \\[10pt]
+%&\qquad= n_2 \,
+%\Prob\!\left(
+%\begin{array}{l}
+%Z_{1,1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\, \dots,\,
+%Z_{1,n_1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\\[3pt]
+%Z_{2,1}-X \le 0,\, \dots,\, Z_{2,n_2-1}-X \le 0
+%\end{array}
+%\right)
+%\;-\; \frac{N_2}{N_1 + N_2} \\[10pt]
+%&\qquad= n_2\, F_{\mathbf{W}}\!\left( \mathbf{w}\right) \;-\; \frac{N_2}{N_1 + N_2},
+%\end{align*}
+%where the first $n_1$ elements of $\mathbf{w}$ is $\frac{\mu_2 - \mu_1}{\sigma_1}$ and the last $n_2-1$ elements are 0. The distribution function $F_{\mathbf{W}}$ corresponds to random variable $\mathbf{W} \sim \mathcal{N}_{(n_1 + n_2 - 1)}(\boldsymbol{0}, \boldsymbol{\Sigma})$ where $\boldsymbol{\Sigma}$ is as defined in \eqref{eq:Sigma} and \eqref{eq:Sigmastructure}.
+%
+%The bound on the remainder \eqref{eq:remainder-bound} follows from the argument in Section~\ref{subsec:normal}.
+%\end{proof}
+%
+%%%%% Proof of Theorem 4.4
+%\subsection{Proof of Theorem \ref{theorem:plugin}}
+%\begin{proof}
+%From \eqref{eq:paradoxnormal} we have
+%$$
+%  \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = n_2F_{\mathbf{W}}(\mathbf{w}) - \frac{N_2}{N_1 + N_2} + R,
+%$$
+%and we estimate the above with 
+%$$
+%  \widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = n_2\widehat F_{\mathbf{W}}(\mathbf{w}) - \frac{N_2}{N_1 + N_2} + \widehat R,
+%$$
+%where $\widehat F_{\mathbf{W}}(\mathbf{w})$ and $\widehat R$ are obtained by replacing $\mu_i,\sigma_i$ with estimators $\hat\mu_i,\hat\sigma_i$, $i=1,2$.
+%
+%By Theorem~\ref{theorem:normalgeneral}, $|R| \leq \left(\frac{1}{2}\right)^{n_2}$ under the conditions $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, $\sigma_1 \leq \sigma_2$, and $\mu_1 \leq \mu_2$. These conditions are satisfied in our setting.
+%%where 
+%%$$
+%%  R = -\int_{A^c} F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}d F_{Y_2, (n_2)}(x),
+%%$$
+%%and 
+%%$$
+%%A = \left\{ x \in \mathbb{R} : \Phi\!\left(\frac{x-\mu_2}
+%%		{\sigma_2}\right)^{\frac{n_2}{N_2}} \le
+%%	\Phi\!\left(\frac{x-\mu_1}{\sigma_1}\right)^{\frac{n_1}{N_1}}
+%%	\right\}.
+%%$$
+%%From Theorem~\ref{theorem:normalgeneral}, we can bound $R$ as
+%%$$
+%%  |R| \leq \left(\frac{1}{2}\right)^{n_2},
+%%$$
+% %when $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, $\sigma_1 \leq \sigma_2$, and $\mu_1 \leq \mu_2$.
+%Let $E = \{\hat\sigma_1 > \hat\sigma_2\} \cup \{\hat\mu_1 > \hat\mu_2\}$. Then $|\widehat R| \leq \left(\frac{1}{2}\right)^{n_2}$ on $E^c$. Our convergence of probability conditions guarantee that $\Prob(E^c)\to 1$ as $n_1,n_2 \to\infty$.
+%
+%
+%Now we show convergence of $\widehat F_{\mathbf W}(\mathbf w)$. From the last equality in the proof of Theorem~\ref{theorem:normalgeneral} we can write
+%\begin{align*}
+%	F_{\mathbf W}(\mathbf w) &= \Prob\!\left(
+%\begin{array}{l}
+%Z_{1} + \frac{\sigma_2}{\sigma_1}Z_0 \le \frac{\mu_2 - \mu_1}{\sigma_1},\, \dots,\,
+%Z_{n_1} + \frac{\sigma_2}{\sigma_1}Z_0 \le \frac{\mu_2 - \mu_1}{\sigma_1},\\[3pt]
+%Z_{n_1+1}+ Z_0 \le 0,\, \dots,\, Z_{n_1+n_2-1}+Z_0 \le 0
+%\end{array}
+%\right) \\
+%&= \Prob\!\left(
+%\begin{array}{l}
+%Z_{1} \le \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1}Z_0,\, \dots,\,
+%Z_{n_1} \le \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1}Z_0,\\[3pt]
+%Z_{n_1+1}\le - Z_0 ,\, \dots,\, Z_{n_1+n_2-1} \le -Z_0
+%\end{array}
+%\right) \\
+%\end{align*}
+%where $Z_i \overset{iid}{\sim} N(0,1)$, $i=0,\ldots,n_1+n_2+1$. Define $M_{n_1} = \max\{Z_1, Z_2, \dots, Z_{n_1}\}$, $M_{n_2-1} = \max\{Z_{n_1+1}, Z_{n_1+2}, \dots, Z_{n_1+n_2-1}\}$, then we can write
+%$$ 
+%F_{\mathbf W}(\mathbf w) = \Prob\left(M_{n_1} \le \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1} Z_0,\;\; M_{n_2-1} \le -Z_0\right).	
+%$$
+%From \cite{embrechts2013modelling}, we have $M_{n_1} = \sqrt{2 \ln n_1} + O_P(1)$. Thus, after rearranging, the inequality $M_{n_1} \le \frac{\mu_2 - \mu_1}{\sigma_1}$ is approximately equivalent (up to $O_P(1)$ fluctuations) to
+%$
+%\sqrt{2 \ln n_1} \leq \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1} Z_0.
+%$
+%Rearranging yields
+%$$
+%Z_0 \leq \frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}.
+%$$
+%Similarly, from \cite{embrechts2013modelling}, $M_{n_2-1} = \sqrt{2 \ln (n_2-1)} + O_P(1)$. Thus, after rearranging, the inequality $M_{n_2-1} \le -Z_0$ is approximately equivalent to
+%$
+%Z_0 \leq -\sqrt{2 \ln (n_2-1)}.
+%$
+%Then, as $n_1, n_2 \to \infty$, we have
+%$$
+%F_{\mathbf W}(\mathbf w) = \Prob\left(Z_0 \le \frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}, \; \; Z_0 \le -\sqrt{2 \ln (n_2-1)}\right).	
+%$$
+%
+%%A few things can happen:
+%%\begin{enumerate}
+%%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$
+%%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$
+%%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$
+%%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$
+%%\end{enumerate}
+%
+%
+%Define
+%\[
+%C := \frac{\mu_2-\mu_1}{\sigma_2}
+%-
+%\frac{\sigma_1}{\sigma_2}\sqrt{2\log n_1},
+%\qquad
+%B := -\sqrt{2\log(n_2-1)},
+%\]
+%and similarly
+%\[
+%\widehat C =
+%\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
+%-
+%\frac{\hat\sigma_1}{\hat\sigma_2}\sqrt{2\log n_1}.
+%\]
+%Two asymptotic regimes arise depending on whether \(C < B\) or \(C > B\).
+%Under the consistency conditions
+%\[
+%\frac{\hat\sigma_1}{\hat\sigma_2}
+%-
+%\frac{\sigma_1}{\sigma_2}
+%=
+%o_P\left(\frac{1}{\log n_1}\right),
+%\qquad
+%\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
+%-
+%\frac{\mu_2-\mu_1}{\sigma_2}
+%=
+%o_P\left(\frac{1}{\sqrt{\log n_1}}\right),
+%\]
+%and the regime-separation condition
+%\[
+%\sqrt{\log n_1}\,|C-B|\to\infty,
+%\]
+%the plug-in estimator selects the same regime with probability tending to one.
+%
+%Indeed,
+%\[
+%\widehat C-C
+%=
+%\left\{
+%\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
+%-
+%\frac{\mu_2-\mu_1}{\sigma_2}
+%\right\}
+%-
+%\sqrt{2\log n_1}
+%\left\{
+%\frac{\hat\sigma_1}{\hat\sigma_2}
+%-
+%\frac{\sigma_1}{\sigma_2}
+%\right\}
+%=
+%o_P\left(\frac{1}{\sqrt{\log n_1}}\right).
+%\]
+%Therefore, if \(C<B\), then
+%\[
+%P(\widehat C>B)
+%=
+%P(\widehat C-C>B-C)\to 0,
+%\]
+%because \(B-C\gg 1/\sqrt{\log n_1}\). Similarly, if \(C>B\), then
+%\[
+%P(\widehat C<B)
+%=
+%P(C-\widehat C>C-B)\to 0.
+%\]
+%Hence the plug-in estimator selects the same regime as the population quantity with probability tending to one.
+%
+%First, consider the asymptotic regime $C \leq B$ where
+%$$
+%F_{\mathbf W}(\mathbf w) = \Prob(Z_0 \le C)\bigl(1+o(1)\bigr)
+%  = \Phi(C)\bigl(1+o(1)\bigr).
+%$$
+%Since $C \to -\infty$, Mills' ratio $\Phi(-x)\sim \phi(x)/x$ gives
+%$$
+%\Phi(C) \;\sim\; \frac{1}{\sqrt{2\pi}\,|C|}\,
+%\exp\!\left(-\tfrac{1}{2}\!\left(\tfrac{\mu_2-\mu_1}{\sigma_2} - \tfrac{\sigma_1}{\sigma_2}\sqrt{2\ln n_1}\right)^{\!2}\right).
+%$$
+%Let $\widehat F_{\mathbf W}(\mathbf w)$ be obtained by replacing $\mu_i,\sigma_i$ with consistent estimators $\hat\mu_i,\hat\sigma_i$, and define
+%$$
+%\widehat C := \frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2} - \frac{\hat\sigma_1}{\hat\sigma_2}\sqrt{2\ln n_1}.
+%$$
+%%Repeating the argument leading to \eqref{eq:phiC-mills} with $\widehat C$ in place of $C$,
+%Replacing $C$ with $\widehat C$ yields
+%$$
+%\widehat F_{\mathbf W}(\mathbf w) \;\sim\; \frac{1}{\sqrt{2\pi}\,|\widehat C|}\,
+%\exp\!\left(-\tfrac{1}{2}\!\left(\tfrac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2} - \tfrac{\hat\sigma_1}{\hat\sigma_2}\sqrt{2\ln n_1}\right)^{\!2}\right),
+%$$
+%and therefore
+%$$
+%\frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} 
+%\;\sim\; \frac{|C|}{|\widehat C|}\,
+%\exp\!\left(-\tfrac{1}{2}\bigl(\widehat C^{\,2} - C^{2}\bigr)\right).
+%$$
+%Writing out the squares,
+%\begin{align*}
+%\widehat C^{\,2} - C^{2}
+%&= \underbrace{\left[\left(\tfrac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}\right)^2
+%-
+%\left(\tfrac{\mu_2-\mu_1}{\sigma_2}\right)^2\right]}_{o_P(1)} \\[4pt]
+%&\quad + (2\ln n_1)\!\left[\frac{\hat\sigma_1^{\,2}}{\hat\sigma_2^{\,2}} - \frac{\sigma_1^{\,2}}{\sigma_2^{\,2}}\right] 
+%- 2\sqrt{2\ln n_1}\!\left[\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}\cdot\frac{\hat\sigma_1}{\hat\sigma_2} - \frac{\mu_2-\mu_1}{\sigma_2}\cdot\frac{\sigma_1}{\sigma_2}\right].
+%\end{align*}
+%The first bracket is $o_P(1)$ under any consistent estimator. The remaining two terms grow with $n_1$ at rates $\ln n_1$ and $\sqrt{\ln n_1}$, so they govern the asymptotic behavior of $\frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} $.
+%
+%
+%Provided $\hat\sigma_1/\hat\sigma_2\xrightarrow{P}\sigma_1/\sigma_2$, the prefactor $|C|/|\widehat C|$ tends to $1$ in probability. Combined with the exponent expansion, 
+%$$
+%  \frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} \xrightarrow{P}1
+%$$ 
+%whenever the assumed conditions,
+%\begin{align*}
+%(2\ln n_1)\,\left|\frac{\hat\sigma_1^{\,2}}{\hat\sigma_2^{\,2}} - \frac{\sigma_1^{\,2}}{\sigma_2^{\,2}}\right| 
+%&\;\xrightarrow{\;P\;}\; 0, \\[4pt]
+%\sqrt{2\ln n_1}\,\left|\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}\cdot\frac{\hat\sigma_1}{\hat\sigma_2} - \frac{\mu_2-\mu_1}{\sigma_2}\cdot\frac{\sigma_1}{\sigma_2}\right| 
+%&\;\xrightarrow{\;P\;}\; 0, 
+%\end{align*}
+%are satisfied. 
+%
+%Now consider the regime $B\le C$. In this case we have $F_{\mathbf W}(\mathbf w) = \Phi(B)(1+o(1))$. Since $B=-\sqrt{2\log(n_2-1)}$, Mills' ratio yields
+%$$
+%F_{\mathbf W}(\mathbf w) \sim 
+%	\frac{1}{\sqrt{4\pi\log(n_2-1)}}\cdot\frac1{n_2-1}.
+%$$
+%Under consistency of the plug-in estimators, $\widehat C-C \xrightarrow{P}0$, so whenever the inequality $B<C$ holds asymptotically with nonvanishing separation, the plug-in estimator selects the same regime with probability tending to one. Consequently, $\widehat F_{\mathbf W}(\mathbf w) = \Phi(B)(1+o_P(1))$, and hence
+%$$
+%  \frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)}
+%	\xrightarrow{P}1.
+%$$
+%Thus, 
+%\begin{align*}
+%  &\widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)- \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) \\
+%  &\qquad= n_2\widehat F_{\mathbf W}(\mathbf w) - \frac{N_2}{N_1 + N_2} + \widehat R - \left(n_2 F_{\mathbf W}(\mathbf w) - \frac{N_2}{N_1 + N_2} + R\right) \\
+%  &\qquad = n_2\left(\widehat F_{\mathbf W}(\mathbf w) - F_{\mathbf W}(\mathbf w)\right) + \left(\widehat R - R\right)
+%  \xrightarrow{P}0,	
+%\end{align*}
+%noting that $n_2\left(\widehat F_{\mathbf W}(\mathbf w) - F_{\mathbf W}(\mathbf w)\right) = n_2F_{\mathbf W}(\mathbf w)\left(\frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} - 1\right) = o_P(1)$.
+%\end{proof}
 
-
-%%%% Proof of Proposition 4.2
+% Supplement input. Replace the Section 4 proofs through the corollary.
+% Keep all Section 5 copula proofs.
 \subsection{Proof of Proposition~\ref{prop:weakstodom}}
-
 \begin{proof}
-First, in combination with the Definition \ref{def:stodom} and the assumption $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, we have 
-$$
-  F_{Y_1}(x)^{\frac{n_1}{N_1}} \geq F_{Y_2}(x)^{\frac{n_2}{N_2}} 
- \implies  
- x \geq F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right).
-$$ 
-By applying the Equation \ref{eq:pararep2} from the Lemma \ref{lemma:rep} we have 
-\begin{align*}
-	&\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) 
-	= \Prob\left( g_{n_1,n_2}\left(Y_{2,(n_2)}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right) \\
-	&\qquad = \Prob\left( F_{Y_1}^{-1}\left(F_{Y_2}(Y_{2,(n_2)})^{\frac{n_2N_1}{N_2n_1}}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right) \\
-	&\qquad = \int_{-\infty}^{+\infty} \int_{F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right)}^{x} d F_{Y_1, (n_1)}(y) d F_{Y_2, (n_2)}(x) \\
-	&\qquad = \int_{-\infty}^{+\infty} F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}d F_{Y_2, (n_2)}(x)\\
-	&\qquad = \int_0^1 F_{Y_1}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt. 
-\end{align*}
-Based on the Definition \ref{def:stodom}, we have
-\begin{align*}
-	&\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) 
-	= \int_0^1 F_{Y_1}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt \\
-	&\qquad \geq \int_0^1 F_{Y_2}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt \\
-	&\qquad = \frac{n_2}{n_1+n_2} - \frac{N_2}{N_1+N_2},
-\end{align*}
-and
-\begin{align*}
-	&\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) 
-	= \int_0^1 F_{Y_1}\left( F_{Y_2}^{-1}(t^{\frac{1}{n_2}}) \right)^{n_1} - t^{\frac{N_1}{N_2}} dt \\
-	&\qquad \leq \int_0^1 \left(t^{1/n_2} + \varepsilon\right)^{n_1} - t^{\frac{N_1}{N_2}} dt\\
-	&\qquad = n_2\sum_{i=0}^{n_1} \frac{{n_1 \choose i}\varepsilon^i}{n_1+n_2-i}- \frac{N_2}{N_1 + N_2}.
-\end{align*}
+Let $Z_i=F_{Y_i}(M_i)$. Independence of the systems gives independent
+$Z_i$ with $\Prob(Z_i\le u)=u^{n_i}$, $0\le u\le1$.
+The rank-preserving coupling gives
+$F_X(A_i)^{N_i}=Z_i^{n_i}$. Thus, with
+$\lambda=n_2N_1/(n_1N_2)$ and $G(u)=F_{Y_1}(F_{Y_2}^{-1}(u))$,
+\[
+ \{A_1>A_2,M_1<M_2\}
+ =\{Z_2^\lambda<Z_1<G(Z_2)\}
+ \quad\text{almost surely}.
+\]
+Conditioning on $Z_2$ gives $\theta_n=\mathcal T(G)$, where
+\[
+ \mathcal T(g)=n_2\int_0^1
+     \{g(u)^{n_1}-u^{n_2N_1/N_2}\}^{+} u^{n_2-1}\,du .
+\]
+The positive part accounts for an empty interval whenever
+$g(u)\le u^\lambda$. For the identity function $g_0(u)=u$ the powers
+have the same ordering throughout $(0,1)$, so
+\[
+ \mathcal T(g_0)=
+ \left\{\frac{n_2}{n_1+n_2}-\frac{N_2}{N_1+N_2}\right\}^{+}
+ =\theta_{0,n}.
+\]
+
+Since $\mathcal T$ is nondecreasing under pointwise ordering,
+a more precise pair of bounds is
+\[
+ \mathcal T\bigl(u\mapsto \{u-\delta_-\}^{+}\bigr)
+ \le\theta_n\le
+ \mathcal T\bigl(u\mapsto\min\{1,u+\delta_+\}\bigr).
+\]
+To obtain \eqref{eq:paradox2}, compare the event above with the
+baseline event $\{Z_2^\lambda<Z_1<Z_2\}$. A gain requires
+$0\le Z_1-Z_2\le\delta_+$, and a loss requires
+$0\le Z_2-Z_1\le\delta_-$. For $0\le t<1$, the density of
+$Z_1-Z_2$ at $t$ is
+\[
+ f(t)=n_1n_2\int_t^1 z^{n_1-1}(z-t)^{n_2-1}\,dz
+ \le n_1n_2\int_0^1 z^{n_1+n_2-2}\,dz=C_{n_1,n_2}.
+\]
+Interchanging the indices yields $f(-t)\le C_{n_1,n_2}$. Integration over
+the two intervals therefore gives
+$-C_{n_1,n_2}\delta_-\le\theta_n-\theta_{0,n}\le C_{n_1,n_2}\delta_+$.
+Finally, $0\le\theta_n\le\Prob(A_1>A_2)=N_1/(N_1+N_2)$ by exchangeability of
+the pooled latent aptitudes.
+
+For the upper-tail bounds, restrict the event comparison to
+$\{M_2\ge x_0\}$. On this event the gain and loss probabilities
+are bounded by $C_{n_1,n_2}\delta_+(x_0)$ and
+$C_{n_1,n_2}\delta_-(x_0)$, respectively. On its complement either
+probability is at most $\Prob(M_2<x_0)=H_2(x_0)$. Combining the two
+regions proves the assertions.
 \end{proof}
 
+\subsection{Proof of Lemma~\ref{lemma:Rbound}}
+\begin{proof}
+Recall that $U_i=H_i(M_i)=F_X(A_i)^{N_i}$ and $a_n=N_1/N_2$.
+Given $M_2=x$, system~1 wins on achievement and loses on aptitude
+precisely when $H_1(x)<U_1<H_2(x)^{a_n}$, up to null sets.
+Independence and uniformity give the conditional probability
+$\{H_2(x)^{a_n}-H_1(x)\}^{+}$. Under the stated inequality,
+$H_1(x)\ge H_2(x)^{a_n}$ for $x\ge x_0$. Thus
+\[
+ 0\le R_n\le \int_{(-\infty,x_0)}H_2(x)^{a_n}\,dH_2(x)
+ =\int_0^{H_2(x_0)}u^{a_n}\,du
+ =\frac{F_{Y_2}(x_0)^{n_2(1+a_n)}}{1+a_n}.
+\]
+As $a_n>0$, this bound is at most $F_{Y_2}(x_0)^{n_2}$, proving
+exponential decay for a fixed threshold with $F_{Y_2}(x_0)<1$.
+\end{proof}
 
+\medskip\noindent\textbf{Verification of the Gaussian upper-tail condition.}
+Let $z_i=(x-\mu_i)/\sigma_i$ and $\overline\Phi=1-\Phi$.
+If $\sigma_2>\sigma_1$, then $z_1-z_2\to\infty$ as $x\to\infty$.
+If $\sigma_2=\sigma_1$ and $\mu_2>\mu_1$, then $z_1-z_2$ is a
+positive constant. In either case, for some $h>0$ and all large $x$,
+$z_1\ge z_2+h$. Integrating
+$\phi(t+h)=\phi(t)\exp(-ht-h^2/2)$ for $t\ge z_2$ gives
+\[
+ \frac{1-F_{Y_1}(x)}{1-F_{Y_2}(x)}
+ \le \frac{\overline\Phi(z_2+h)}{\overline\Phi(z_2)}
+ \le e^{-hz_2-h^2/2}\longrightarrow0 .
+\]
+Since $-\log y\sim1-y$ as $y\uparrow1$, the ratio
+$(-\log F_{Y_1}(x))/(-\log F_{Y_2}(x))$ also tends to zero.
+Let $K>0$ be an eventual upper bound for $(n_1/N_1)/(n_2/N_2)$.
+Choose a fixed $x_0$ above which the logarithmic ratio is at most
+$1/K$. Then for all sufficiently large designs and all $x\ge x_0$,
+\[
+ \frac{n_1}{N_1}[-\log F_{Y_1}(x)]
+ \le\frac{n_2}{N_2}[-\log F_{Y_2}(x)].
+\]
+Exponentiation after changing signs gives the inequality in
+Lemma~\ref{lemma:Rbound}.
 
-%%%% Proof of Theorem 4.3
 \subsection{Proof of Theorem~\ref{theorem:normalgeneral}}
-
 \begin{proof}
-Equation \ref{eq:pararep2} from Lemma \ref{lemma:rep} yields
+By rank preservation and \eqref{eq:gnorm},
+\[
+ g_{n_1,n_2}(x)
+ =F_{Y_1}^{-1}\!\left(F_{Y_2}(x)^{n_2N_1/(n_1N_2)}\right)
+ =\mu_1+\sigma_1\Phi^{-1}\!\left(
+ \Phi\!\left(\frac{x-\mu_2}{\sigma_2}\right)^{n_2N_1/(n_1N_2)}
+ \right).
+\]
+Let $\mathcal A_n$ and $R_n$ be as in \eqref{eq:A} and
+\eqref{eq:remainder}, respectively. Since $M_1$ and $M_2$ are
+independent,
 \begin{align*}
-	g_{n_1, n_2}(x) = F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right) = \Phi^{-1}\left(\Phi\left(\frac{x-\mu_2}{\sigma_2}\right)^\frac{n_2N_1}{N_2n_1}\right)\sigma_1 +\mu_1.
+ \theta_n
+ &=\Prob\{g_{n_1,n_2}(M_2)<M_1<M_2\}\\
+ &=\int_{\mathcal A_n}\int_{g_{n_1,n_2}(x)}^{x}dH_1(y)\,dH_2(x)\\
+ &=\int_{\mathcal A_n}
+       \left[H_1(x)-H_2(x)^{a_n}\right]dH_2(x)\\
+ &=\int_{\mathbb R}\left[H_1(x)-H_2(x)^{a_n}\right]dH_2(x)+R_n.
 \end{align*}
-Let $A$ and $R$ be as defined, respectively, in \eqref{eq:A} and \eqref{eq:remainder}. We have,
+In the last integral, set $t=H_2(x)$ and then $t=\Phi(z)^{n_2}$.
+With $c=\sigma_2/\sigma_1$ and $\delta=(\mu_2-\mu_1)/\sigma_1$,
+we obtain
 \begin{align*}
-  &\Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = \Prob\left( g_{n_1,n_2}\left(Y_{2,(n_2)}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right)\\
-	&\qquad= \Prob\left( F_{Y_1}^{-1}\left(F_{Y_2}(Y_{2,(n_2)})^{\frac{n_2N_1}{N_2n_1}}\right) < Y_{1,(n_1)}  < Y_{2,(n_2)}\right)\\
-	&\qquad= \int_A \int_{F_{Y_1}^{-1}\left(F_{Y_2}(x)^{\frac{n_2N_1}{N_2n_1}}\right)}^{x} d F_{Y_1, (n_1)}(y) d F_{Y_2, (n_2)}(x)\\	
-	&\qquad= \int_{A}\left[ F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) \\
-	&\qquad= \int_{-\infty}^{\infty} \left[F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) - \int_{A^c} \left[F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) \\
-	&\qquad= \int_{-\infty}^{\infty}\left[ F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}\right]d F_{Y_2, (n_2)}(x) + R.
+ I_n
+ &=\int_0^1\left[
+ F_{Y_1}\!\left(F_{Y_2}^{-1}(t^{1/n_2})\right)^{n_1}
+ -t^{N_1/N_2}\right]dt\\
+ &=\int_0^1\Phi\!\left(c\Phi^{-1}(t^{1/n_2})+\delta\right)^{n_1}dt
+    -\frac{N_2}{N_1+N_2}\\
+ &=n_2\int_{\mathbb R}\Phi(cz+\delta)^{n_1}
+           \Phi(z)^{n_2-1}\phi(z)\,dz-\frac{N_2}{N_1+N_2}.
 \end{align*}
-We continue with the left-hand side of the last equality,	
+Let $Z_0,Z_{1,1},\ldots,Z_{1,n_1},Z_{2,1},\ldots,Z_{2,n_2-1}$
+be independent standard normal variables. Conditioning on $Z_0=z$
+and then integrating yields
 \begin{align*}
-&\int_{-\infty}^{\infty} \left[ F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}} \right] d F_{Y_2,(n_2)}(x) 
-= \int_0^1 \left[ F_{Y_1}\!\left( F_{Y_2}^{-1}(t^{1/n_2}) \right)^{n_1} - t^{N_1/N_2} \right] dt\\[6pt]
-&\qquad= \int_{0}^{1} \left( \Phi\!\left(\frac{\Phi^{-1}(t^{1/n_2})\sigma_2 + \mu_2 - \mu_1}{\sigma_1}\right) \right)^{n_1} \, dt \;-\; \frac{N_2}{N_1 + N_2} \\[6pt]
-&\qquad= \int_{-\infty}^{+\infty} 
-\Phi\!\left(\frac{\sigma_2 x + \mu_2 - \mu_1}{\sigma_1}\right)^{n_1} 
-\left( n_2 \Phi(x)^{n_2-1} \phi(x) \right)\, dx \;-\; \frac{N_2}{N_1 + N_2} \\[8pt]
-&\qquad= n_2 \int_{-\infty}^{+\infty}
-\Prob\!\left(
-\begin{array}{l}
-Z_{1,1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\, \dots,\,
-Z_{1,n_1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\\[3pt]
-Z_{2,1}-X \le 0,\, \dots,\, Z_{2,n_2-1}-X \le 0
-\end{array}
-\;\middle|\; X=x \right)
-\phi(x)\, dx \\ 
-&\qquad\qquad\;-\; \frac{N_2}{N_1 + N_2} \\[10pt]
-&\qquad= n_2 \,
-\Prob\!\left(
-\begin{array}{l}
-Z_{1,1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\, \dots,\,
-Z_{1,n_1} - \frac{\sigma_2}{\sigma_1}X \le \frac{\mu_2 - \mu_1}{\sigma_1},\\[3pt]
-Z_{2,1}-X \le 0,\, \dots,\, Z_{2,n_2-1}-X \le 0
-\end{array}
-\right)
-\;-\; \frac{N_2}{N_1 + N_2} \\[10pt]
-&\qquad= n_2\, F_{\mathbf{W}}\!\left( \mathbf{w}\right) \;-\; \frac{N_2}{N_1 + N_2},
+ p_n=I_n+q_n
+ &=n_2\int_{\mathbb R}
+ \Prob\!\left(
+ \begin{array}{ll}
+ Z_{1,j}-cZ_0\le\delta,&1\le j\le n_1\\
+ Z_{2,k}-Z_0\le0,&1\le k<n_2
+ \end{array}
+ \,\middle|\, Z_0=z\right)\phi(z)\,dz\\
+ &=n_2\Prob\!\left(
+ \begin{array}{ll}
+ Z_{1,j}-cZ_0\le\delta,&1\le j\le n_1\\
+ Z_{2,k}-Z_0\le0,&1\le k<n_2
+ \end{array}\right)
+ =n_2 F_{\mathbf W}(\mathbf w).
 \end{align*}
-where the first $n_1$ elements of $\mathbf{w}$ is $\frac{\mu_2 - \mu_1}{\sigma_1}$ and the last $n_2-1$ elements are 0. The distribution function $F_{\mathbf{W}}$ corresponds to random variable $\mathbf{W} \sim \mathcal{N}_{(n_1 + n_2 - 1)}(\boldsymbol{0}, \boldsymbol{\Sigma})$ where $\boldsymbol{\Sigma}$ is as defined in \eqref{eq:Sigma} and \eqref{eq:Sigmastructure}.
+Indeed, the vector of differences is centered Gaussian with covariance
+matrix \eqref{eq:Sigma}--\eqref{eq:Sigmastructure}, since both blocks
+share $Z_0$ with coefficients $-c$ and $-1$. Substitution into
+$\theta_n=p_n-q_n+R_n$ proves \eqref{eq:paradoxnormal}.
+The exponential bound follows directly from Lemma~\ref{lemma:Rbound}.
+\end{proof}
 
-The bound on the remainder \eqref{eq:remainder-bound} follows from the argument in Section~\ref{subsec:normal}.
+\subsection{Proof of Theorem~\ref{theorem:plugin}}
+\begin{proof}
+We first bound the relative error in the probability that one system
+wins on achievement. The same argument controls both directions of
+reversal. All integrals below are deterministic functions of their
+parameter arguments. For a fitted argument, integration is over an
+auxiliary reference distribution with the estimates held fixed.
+
+\medskip\noindent\textit{Step 1. Condition on one maximum.}
+Let $(i,j)$ be either $(1,2)$ or $(2,1)$ and write
+$m=n_i$, $k=n_j$, $s=\sigma_i/\sigma_j$ and
+$b=(\mu_j-\mu_i)/\sigma_j$. For $0<v<1$, put
+\[
+ z_m(v)=\Phi^{-1}(v^{1/m}),\qquad
+ S_k(x)=1-\Phi(x)^k,\qquad B(v)=S_k(sz_m(v)-b).
+\]
+Given the percentile $U_i=H_i(M_i)=v$, $B(v)$ is the probability
+that $M_j>M_i$. Put $L(v)=1-v^{N_j/N_i}$. The event $M_j>M_i$
+is equivalent to $U_j>1-B(v)$, and $A_j>A_i$ to $U_j>1-L(v)$.
+Here $U_j=H_j(M_j)$ is uniform and independent of $U_i$. Consequently,
+\[
+\begin{aligned}
+ p_{ji}:=\Prob(M_j>M_i)&=\int_0^1 B(v)\,dv,\\
+ \Prob(M_j>M_i,A_j<A_i)&=\int_0^1\{B(v)-L(v)\}^{+}\,dv,\\
+ \Prob(M_j<M_i,A_j>A_i)&=\int_0^1\{L(v)-B(v)\}^{+}\,dv .
+\end{aligned}
+\]
+The last two integrals are $\theta_n$ and $R_n$ in one order or the
+other. Replacing $s,b$ by their estimates leaves $L$ unchanged.
+Since the positive-part map is 1-Lipschitz, each absolute error is
+at most $J=\int_0^1|\widehat B(v)-B(v)|\,dv$. We prove the stronger bound
+\[
+ \frac{J}{p_{ji}}\xrightarrow{P}0
+ \quad\text{if}\quad
+ (\log m)|\widehat s-s|+\sqrt{\log m}\,|\widehat b-b|=o_P(1).
+ \tag{*}
+\]
+
+\medskip\noindent\textit{Step 2. Control the conditional probabilities.}
+Write $\overline\Phi=1-\Phi$. For every $k\ge1$ and real $x$,
+\[
+ \left|\frac{d}{dx}\log S_k(x)\right|
+ =\frac{k\Phi(x)^{k-1}\phi(x)}{1-\Phi(x)^k}
+ \le \frac{\phi(x)}{1-\Phi(x)}
+ \le C(1+x^+)
+\]
+for an absolute constant $C$. The first inequality follows by factoring
+$1-\Phi(x)^k$ and bounding the geometric sum below by $k\Phi(x)^{k-1}$.
+For $x\ge0$, integrate $\phi$ on $[x,x+1/(1+x)]$ to obtain
+$1-\Phi(x)\ge e^{-3/2}\phi(x)/(1+x)$. For $x<0$ the denominator is at
+least $1/2$.
+
+Let $t_m=2\sqrt{\log m}$ and define $B_z=S_k(sz-b)$, with
+$\widehat B_z$ its fitted counterpart. On $0\le z\le t_m$,
+both arguments are uniformly $O_P(\sqrt{\log m})$ in absolute value.
+The mean value theorem and the rates in $(*)$ give
+\[
+ \sup_{0\le z\le t_m}
+ \left|\log\frac{\widehat B_z}{B_z}\right|
+ \le O_P(\sqrt{\log m})\big(t_m|\widehat s-s|+|\widehat b-b|\big)
+ =o_P(1).
+\]
+For $z<0$, positivity of the scales gives
+$1-B_z\le\Phi(-b)^k$ and $1-\widehat B_z\le\Phi(-\widehat b)^k$.
+Both upper bounds vanish as $k\to\infty$, the latter in probability
+because $\widehat b\to b$ in probability. Thus
+\[
+ \eta_m:=\sup_{z\le t_m}|\widehat B_z/B_z-1|=o_P(1).
+\]
+
+\medskip\noindent\textit{Step 3. Bound the remaining tail relative to the target.}
+The set of percentiles where $z_m(v)>t_m$ has length
+$\epsilon_m=1-\Phi(t_m)^m\le m\overline\Phi(t_m)\to0$,
+since $\overline\Phi(x)\le\phi(x)/x$ for $x>0$.
+Both $B_z$ and $\widehat B_z$ decrease in $z$. Hence
+\[
+ p_{ji}\ge(1-\epsilon_m) B_{t_m},\qquad
+ J\le\eta_m p_{ji}+\epsilon_m(B_{t_m}+\widehat B_{t_m}).
+\]
+It follows that
+$J/p_{ji}\le\eta_m+\epsilon_m(2+\eta_m)/(1-\epsilon_m)=o_P(1)$.
+This proves $(*)$ even if $p_{ji}\to0$.
+
+\medskip\noindent\textit{Step 4. Apply the bound in the appropriate direction.}
+For part 1, condition on the system with the smaller sample size.
+In the forward direction $(s,b)=(r,d)$. In the reverse direction
+$(s,b)=(1/r,-d/r)$. On $\widehat r\ge r/2$, an event of probability tending to one,
+\[
+ |1/\widehat r-1/r|\le 2|\widehat r-r|/r^2,\qquad
+ |\widehat d/\widehat r-d/r|\le
+ 2|\widehat d-d|/r+2|d|\,|\widehat r-r|/r^2 .
+\]
+Thus the rates in $(*)$ hold in either orientation with $m=\min(n_1,n_2)$.
+As $p_{ji}\le1$, $J=o_P(1)$. If the direction is reversed, use
+$p_n=1-p_{ji}$. This proves the three absolute convergences.
+If $R_n\to0$, then $\widehat R_n\xrightarrow{P}0$, and
+$(\widehat p_n-q_n)-\theta_n=(\widehat p_n-p_n)-R_n\xrightarrow{P}0$. For part 2, take $i=1$ regardless of the sample
+sizes. Then $p_{ji}=p_n$ and
+$|\widehat p_n/p_n-1|\le J/p_n=o_P(1)$. The factor $n_2$ cancels
+in the ratio of Gaussian probabilities.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{corollary:paradox-limit}}
+\begin{proof}
+Let $T_i$ be independent maxima of $n_i$ standard normals and
+$h_i=\sqrt{2\log n_i}$. For any $0<\epsilon<1$, the union bound gives
+$\Prob(T_i>(1+\epsilon)h_i)\le n_i\overline\Phi((1+\epsilon)h_i)\to0$.
+Also,
+\[
+ \Prob(T_i\le(1-\epsilon)h_i)
+ \le\exp\{-n_i\overline\Phi((1-\epsilon)h_i)\}\to0
+\]
+by the lower bound on the normal survival function in Step~2. Hence $T_i/h_i\to1$ in probability.
+Choose $\gamma\in(0,1)$ so that $r h_1/h_2\le1-\gamma$
+eventually. Since $r>0$, the sequence $h_1/h_2$ is bounded.
+Consequently, there is a fixed bounded neighborhood $\mathcal D$
+of $(r,d)$ on which $r'>0$ and $r'h_1/h_2\le1-\gamma/2$
+eventually for every $(r',d')\in\mathcal D$. Also,
+$\sup_{\mathcal D}|d'|/h_2\to0$. On the event
+\[
+ E_n=\{T_1/h_1\le1+\gamma/8,\,T_2/h_2\ge1-\gamma/8\}
+\]
+we have, for all sufficiently large $n$,
+\[
+ \sup_{(r',d')\in\mathcal D}\frac{r'T_1-d'}{h_2}
+ \le (1-\gamma/2)(1+\gamma/8)+\gamma/8
+ < 1-\gamma/8 \le T_2/h_2.
+\]
+As $\Prob(E_n)\to1$, the reference probability
+$\Prob(T_2>r'T_1-d')$ tends to one uniformly on $\mathcal D$.
+At $(r,d)$ this probability equals $p_n$. Consistency puts
+$(\widehat r,\widehat d)$ in $\mathcal D$ with probability tending
+to one, so $\widehat p_n\xrightarrow{P}1$ as well.
+
+The opposite reversal requires $M_2<M_1$, giving
+$0\le R_n\le1-p_n$ and $0\le\widehat R_n\le1-\widehat p_n$.
+Both remainders vanish, the fitted one in probability.
+The conclusions follow from \eqref{eq:paradoxnormal} and
+$q_n\to1/(1+a_0)$.
 \end{proof}
 
 
 
+%\subsection{Proof of Proposition~\ref{prop:common-copula-bounds}}
+%
+%\begin{proof}
+%Let \((U_1,V_1)\) and \((U_2,V_2)\) be independent draws from \(C\), and
+%write
+%\[
+%A_b=\{U_1<U_2^b\},\qquad
+%B_a=\{V_1>V_2^a\},\qquad
+%D=A_1\cap B_1.
+%\]
+%The paradox event is \(E=A_b\cap B_a\). Because the two pairs are iid and
+%their margins are continuous, the two orientations of a discordant pair have
+%equal probability. Hence
+%\[
+%\Pr(D)=\frac12\Pr\{(U_1-U_2)(V_1-V_2)<0\}
+%=\frac{1-\tau}{4}=d_\tau.
+%\]
+%Uniformity of the margins also gives
+%\[
+%\Pr(A_b)=\int_0^1u^bdu=p_U,
+%\qquad
+%\Pr(B_a)=\int_0^1(1-v^a)dv=p_V.
+%\]
+%
+%If \(b\leq1\), then \(A_1\subseteq A_b\) and
+%\(\Pr(A_b\setminus A_1)=e_U\); if \(b\geq1\), then
+%\(A_b\subseteq A_1\) and \(\Pr(A_1\setminus A_b)=c_U\). Similarly,
+%if \(a\geq1\), then \(B_1\subseteq B_a\) with added probability \(e_V\),
+%whereas if \(a\leq1\), then \(B_a\subseteq B_1\) with removed probability
+%\(c_V\). Therefore,
+%\[
+%D\setminus E
+%\subseteq (A_1\setminus A_b)\cup(B_1\setminus B_a),
+%\qquad
+%E\setminus D
+%\subseteq (A_b\setminus A_1)\cup(B_a\setminus B_1),
+%\]
+%which implies
+%\[
+%d_\tau-c_U-c_V\leq\Pr(E)\leq d_\tau+e_U+e_V.
+%\]
+%The Fr\'echet bounds for \(E=A_b\cap B_a\) give
+%\[
+%\max(0,p_U+p_V-1)\leq\Pr(E)\leq\min(p_U,p_V).
+%\]
+%Intersecting the two intervals proves the stated bounds. If \(a=b=1\), all
+%four adjustment terms vanish and \(E=D\), so both bounds equal \(d_\tau\).
+%If \(\tau=1\) and \(b\leq1\leq a\), then \(c_U=c_V=0\) and
+%\(e_U+e_V=p_U+p_V-1\), so the bounds again coincide.
+%\end{proof}
 
-
-%%%% Proof of Theorem 4.4
-\subsection{Proof of Theorem \ref{theorem:plugin}}
+% Supplement. Replace the old common-copula proof up to, but excluding,
+% \section{Simulations}. The general representation proof is now here.
+\subsection{Proof of Proposition~\ref{prop:general-copula-paradox}}
 \begin{proof}
-From \eqref{eq:paradoxnormal} we have
-$$
-  \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = n_2F_{\mathbf{W}}(\mathbf{w}) - \frac{N_2}{N_1 + N_2} + R,
-$$
-and we estimate the above with 
-$$
-  \widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) = n_2\widehat F_{\mathbf{W}}(\mathbf{w}) - \frac{N_2}{N_1 + N_2} + \widehat R,
-$$
-where $\widehat F_{\mathbf{W}}(\mathbf{w})$ and $\widehat R$ are obtained by replacing $\mu_i,\sigma_i$ with estimators $\hat\mu_i,\hat\sigma_i$, $i=1,2$.
+Conditional on $(U_2,V_2)=(u,v)$, the event in
+\eqref{eq:simpleparadox} is $\{U_1<\gamma(u),V_1>\lambda(v)\}$ up
+to null sets. By independence its conditional probability is
+$\gamma(u)-C_1\{\gamma(u),\lambda(v)\}$. Integration gives
+\eqref{eq:copula-paradox} and shows that increasing $C_1$ pointwise
+cannot increase $\theta_{j,k}$.
 
-By Theorem~\ref{theorem:normalgeneral}, $|R| \leq \left(\frac{1}{2}\right)^{n_2}$ under the conditions $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, $\sigma_1 \leq \sigma_2$, and $\mu_1 \leq \mu_2$. These conditions are satisfied in our setting.
-%where 
-%$$
-%  R = -\int_{A^c} F_{Y_1}(x)^{n_1} - F_{Y_2}(x)^{\frac{n_2N_1}{N_2}}d F_{Y_2, (n_2)}(x),
-%$$
-%and 
-%$$
-%A = \left\{ x \in \mathbb{R} : \Phi\!\left(\frac{x-\mu_2}
-%		{\sigma_2}\right)^{\frac{n_2}{N_2}} \le
-%	\Phi\!\left(\frac{x-\mu_1}{\sigma_1}\right)^{\frac{n_1}{N_1}}
-%	\right\}.
-%$$
-%From Theorem~\ref{theorem:normalgeneral}, we can bound $R$ as
-%$$
-%  |R| \leq \left(\frac{1}{2}\right)^{n_2},
-%$$
- %when $\frac{n_1}{N_1} \leq \frac{n_2}{N_2}$, $\sigma_1 \leq \sigma_2$, and $\mu_1 \leq \mu_2$.
-Let $E = \{\hat\sigma_1 > \hat\sigma_2\} \cup \{\hat\mu_1 > \hat\mu_2\}$. Then $|\widehat R| \leq \left(\frac{1}{2}\right)^{n_2}$ on $E^c$. Our convergence of probability conditions guarantee that $\Prob(E^c)\to 1$ as $n_1,n_2 \to\infty$.
-
-
-Now we show convergence of $\widehat F_{\mathbf W}(\mathbf w)$. From the last equality in the proof of Theorem~\ref{theorem:normalgeneral} we can write
-\begin{align*}
-	F_{\mathbf W}(\mathbf w) &= \Prob\!\left(
-\begin{array}{l}
-Z_{1} + \frac{\sigma_2}{\sigma_1}Z_0 \le \frac{\mu_2 - \mu_1}{\sigma_1},\, \dots,\,
-Z_{n_1} + \frac{\sigma_2}{\sigma_1}Z_0 \le \frac{\mu_2 - \mu_1}{\sigma_1},\\[3pt]
-Z_{n_1+1}+ Z_0 \le 0,\, \dots,\, Z_{n_1+n_2-1}+Z_0 \le 0
-\end{array}
-\right) \\
-&= \Prob\!\left(
-\begin{array}{l}
-Z_{1} \le \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1}Z_0,\, \dots,\,
-Z_{n_1} \le \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1}Z_0,\\[3pt]
-Z_{n_1+1}\le - Z_0 ,\, \dots,\, Z_{n_1+n_2-1} \le -Z_0
-\end{array}
-\right) \\
-\end{align*}
-where $Z_i \overset{iid}{\sim} N(0,1)$, $i=0,\ldots,n_1+n_2+1$. Define $M_{n_1} = \max\{Z_1, Z_2, \dots, Z_{n_1}\}$, $M_{n_2-1} = \max\{Z_{n_1+1}, Z_{n_1+2}, \dots, Z_{n_1+n_2-1}\}$, then we can write
-$$ 
-F_{\mathbf W}(\mathbf w) = \Prob\left(M_{n_1} \le \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1} Z_0,\;\; M_{n_2-1} \le -Z_0\right).	
-$$
-From \cite{embrechts2013modelling}, we have $M_{n_1} = \sqrt{2 \ln n_1} + O_P(1)$. Thus, after rearranging, the inequality $M_{n_1} \le \frac{\mu_2 - \mu_1}{\sigma_1}$ is approximately equivalent (up to $O_P(1)$ fluctuations) to
-$
-\sqrt{2 \ln n_1} \leq \frac{\mu_2 - \mu_1}{\sigma_1} - \frac{\sigma_2}{\sigma_1} Z_0.
-$
-Rearranging yields
-$$
-Z_0 \leq \frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}.
-$$
-Similarly, from \cite{embrechts2013modelling}, $M_{n_2-1} = \sqrt{2 \ln (n_2-1)} + O_P(1)$. Thus, after rearranging, the inequality $M_{n_2-1} \le -Z_0$ is approximately equivalent to
-$
-Z_0 \leq -\sqrt{2 \ln (n_2-1)}.
-$
-Then, as $n_1, n_2 \to \infty$, we have
-$$
-F_{\mathbf W}(\mathbf w) = \Prob\left(Z_0 \le \frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}, \; \; Z_0 \le -\sqrt{2 \ln (n_2-1)}\right).	
-$$
-
-%A few things can happen:
-%\begin{enumerate}
-%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$
-%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$
-%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$
-%	\item $\frac{\mu_2 - \mu_1}{\sigma_2} - \frac{\sigma_1}{\sigma_2}\sqrt{2 \ln n_1}\ge -\sqrt{2 \ln (n_2-1)}$ and $\frac{\hat{\mu}_2 - \hat{\mu}_1}{\hat{\sigma}_2} - \frac{\hat{\sigma}_1}{\hat{\sigma}_2}\sqrt{2 \ln n_1}\le -\sqrt{2 \ln (n_2-1)}$
-%\end{enumerate}
-
-
-Define
+For the other direction, set
+$\widetilde\gamma(s)=H_2\{H_1^{-1}(s)\}$ and
+$\widetilde\lambda(t)=K_2\{K_1^{-1}(t)\}$.
+Conditional on $(U_1,V_1)=(s,t)$, the same event is
+$\{U_2>\widetilde\gamma(s),V_2<\widetilde\lambda(t)\}$. Hence
 \[
-C := \frac{\mu_2-\mu_1}{\sigma_2}
--
-\frac{\sigma_1}{\sigma_2}\sqrt{2\log n_1},
-\qquad
-B := -\sqrt{2\log(n_2-1)},
+ \theta_{j,k}(C_1,C_2)=\int_{[0,1]^2}
+ \left[\widetilde\lambda(t)
+ -C_2\{\widetilde\gamma(s),\widetilde\lambda(t)\}\right]\,dC_1(s,t),
 \]
-and similarly
-\[
-\widehat C =
-\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
--
-\frac{\hat\sigma_1}{\hat\sigma_2}\sqrt{2\log n_1}.
-\]
-Two asymptotic regimes arise depending on whether \(C < B\) or \(C > B\).
-Under the consistency conditions
-\[
-\frac{\hat\sigma_1}{\hat\sigma_2}
--
-\frac{\sigma_1}{\sigma_2}
-=
-o_P\left(\frac{1}{\log n_1}\right),
-\qquad
-\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
--
-\frac{\mu_2-\mu_1}{\sigma_2}
-=
-o_P\left(\frac{1}{\sqrt{\log n_1}}\right),
-\]
-and the regime-separation condition
-\[
-\sqrt{\log n_1}\,|C-B|\to\infty,
-\]
-the plug-in estimator selects the same regime with probability tending to one.
+which establishes the corresponding monotonicity in $C_2$.
+The Fr\'echet--Hoeffding inequalities $C^-\le C_i\le C^+$ now give
+the two extrema. When both copulas are $C^+$, we have $V_i=U_i$
+and the event is $\lambda(U_2)<U_1<\gamma(U_2)$. When both are $C^-$,
+we have $V_i=1-U_i$ and the event is
+$U_1<\min\{\gamma(U_2),1-\lambda(1-U_2)\}$. Integrating over $U_2$
+yields the two formulas.
 
-Indeed,
-\[
-\widehat C-C
-=
-\left\{
-\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}
--
-\frac{\mu_2-\mu_1}{\sigma_2}
-\right\}
--
-\sqrt{2\log n_1}
-\left\{
-\frac{\hat\sigma_1}{\hat\sigma_2}
--
-\frac{\sigma_1}{\sigma_2}
-\right\}
-=
-o_P\left(\frac{1}{\sqrt{\log n_1}}\right).
-\]
-Therefore, if \(C<B\), then
-\[
-P(\widehat C>B)
-=
-P(\widehat C-C>B-C)\to 0,
-\]
-because \(B-C\gg 1/\sqrt{\log n_1}\). Similarly, if \(C>B\), then
-\[
-P(\widehat C<B)
-=
-P(C-\widehat C>C-B)\to 0.
-\]
-Hence the plug-in estimator selects the same regime as the population quantity with probability tending to one.
-
-First, consider the asymptotic regime $C \leq B$ where
-$$
-F_{\mathbf W}(\mathbf w) = \Prob(Z_0 \le C)\bigl(1+o(1)\bigr)
-  = \Phi(C)\bigl(1+o(1)\bigr).
-$$
-Since $C \to -\infty$, Mills' ratio $\Phi(-x)\sim \phi(x)/x$ gives
-$$
-\Phi(C) \;\sim\; \frac{1}{\sqrt{2\pi}\,|C|}\,
-\exp\!\left(-\tfrac{1}{2}\!\left(\tfrac{\mu_2-\mu_1}{\sigma_2} - \tfrac{\sigma_1}{\sigma_2}\sqrt{2\ln n_1}\right)^{\!2}\right).
-$$
-Let $\widehat F_{\mathbf W}(\mathbf w)$ be obtained by replacing $\mu_i,\sigma_i$ with consistent estimators $\hat\mu_i,\hat\sigma_i$, and define
-$$
-\widehat C := \frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2} - \frac{\hat\sigma_1}{\hat\sigma_2}\sqrt{2\ln n_1}.
-$$
-%Repeating the argument leading to \eqref{eq:phiC-mills} with $\widehat C$ in place of $C$,
-Replacing $C$ with $\widehat C$ yields
-$$
-\widehat F_{\mathbf W}(\mathbf w) \;\sim\; \frac{1}{\sqrt{2\pi}\,|\widehat C|}\,
-\exp\!\left(-\tfrac{1}{2}\!\left(\tfrac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2} - \tfrac{\hat\sigma_1}{\hat\sigma_2}\sqrt{2\ln n_1}\right)^{\!2}\right),
-$$
-and therefore
-$$
-\frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} 
-\;\sim\; \frac{|C|}{|\widehat C|}\,
-\exp\!\left(-\tfrac{1}{2}\bigl(\widehat C^{\,2} - C^{2}\bigr)\right).
-$$
-Writing out the squares,
-\begin{align*}
-\widehat C^{\,2} - C^{2}
-&= \underbrace{\left[\left(\tfrac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}\right)^2
--
-\left(\tfrac{\mu_2-\mu_1}{\sigma_2}\right)^2\right]}_{o_P(1)} \\[4pt]
-&\quad + (2\ln n_1)\!\left[\frac{\hat\sigma_1^{\,2}}{\hat\sigma_2^{\,2}} - \frac{\sigma_1^{\,2}}{\sigma_2^{\,2}}\right] 
-- 2\sqrt{2\ln n_1}\!\left[\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}\cdot\frac{\hat\sigma_1}{\hat\sigma_2} - \frac{\mu_2-\mu_1}{\sigma_2}\cdot\frac{\sigma_1}{\sigma_2}\right].
-\end{align*}
-The first bracket is $o_P(1)$ under any consistent estimator. The remaining two terms grow with $n_1$ at rates $\ln n_1$ and $\sqrt{\ln n_1}$, so they govern the asymptotic behavior of $\frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} $.
-
-
-Provided $\hat\sigma_1/\hat\sigma_2\xrightarrow{P}\sigma_1/\sigma_2$, the prefactor $|C|/|\widehat C|$ tends to $1$ in probability. Combined with the exponent expansion, 
-$$
-  \frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} \xrightarrow{P}1
-$$ 
-whenever the assumed conditions,
-\begin{align*}
-(2\ln n_1)\,\left|\frac{\hat\sigma_1^{\,2}}{\hat\sigma_2^{\,2}} - \frac{\sigma_1^{\,2}}{\sigma_2^{\,2}}\right| 
-&\;\xrightarrow{\;P\;}\; 0, \\[4pt]
-\sqrt{2\ln n_1}\,\left|\frac{\hat\mu_2-\hat\mu_1}{\hat\sigma_2}\cdot\frac{\hat\sigma_1}{\hat\sigma_2} - \frac{\mu_2-\mu_1}{\sigma_2}\cdot\frac{\sigma_1}{\sigma_2}\right| 
-&\;\xrightarrow{\;P\;}\; 0, 
-\end{align*}
-are satisfied. 
-
-Now consider the regime $B\le C$. In this case we have $F_{\mathbf W}(\mathbf w) = \Phi(B)(1+o(1))$. Since $B=-\sqrt{2\log(n_2-1)}$, Mills' ratio yields
-$$
-F_{\mathbf W}(\mathbf w) \sim 
-	\frac{1}{\sqrt{4\pi\log(n_2-1)}}\cdot\frac1{n_2-1}.
-$$
-Under consistency of the plug-in estimators, $\widehat C-C \xrightarrow{P}0$, so whenever the inequality $B<C$ holds asymptotically with nonvanishing separation, the plug-in estimator selects the same regime with probability tending to one. Consequently, $\widehat F_{\mathbf W}(\mathbf w) = \Phi(B)(1+o_P(1))$, and hence
-$$
-  \frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)}
-	\xrightarrow{P}1.
-$$
-Thus, 
-\begin{align*}
-  &\widehat \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right)- \Prob\left(X_{1,(N_1)} > X_{2,(N_2)}, Y_{1,(n_1)} < Y_{2,(n_2)}\right) \\
-  &\qquad= n_2\widehat F_{\mathbf W}(\mathbf w) - \frac{N_2}{N_1 + N_2} + \widehat R - \left(n_2 F_{\mathbf W}(\mathbf w) - \frac{N_2}{N_1 + N_2} + R\right) \\
-  &\qquad = n_2\left(\widehat F_{\mathbf W}(\mathbf w) - F_{\mathbf W}(\mathbf w)\right) + \left(\widehat R - R\right)
-  \xrightarrow{P}0,	
-\end{align*}
-noting that $n_2\left(\widehat F_{\mathbf W}(\mathbf w) - F_{\mathbf W}(\mathbf w)\right) = n_2F_{\mathbf W}(\mathbf w)\left(\frac{\widehat F_{\mathbf W}(\mathbf w)}{F_{\mathbf W}(\mathbf w)} - 1\right) = o_P(1)$.
+For $0\le t\le1$, let $C_t=(1-t)C^++tC^-$. Under independent draws
+from this common mixture, $\theta_{j,k}(C_t,C_t)$ is a polynomial
+of degree at most two in $t$, by conditioning on the two component
+choices. Continuity gives every intermediate value. This argument
+imposes no restriction on the Kendall coefficient along the path.
 \end{proof}
 
-%%%% Proof of Proposition 3.5
 \subsection{Proof of Proposition~\ref{prop:common-copula-bounds}}
-
 \begin{proof}
-Let \((U_1,V_1)\) and \((U_2,V_2)\) be independent draws from \(C\), and
-write
+Write
 \[
-A_b=\{U_1<U_2^b\},\qquad
-B_a=\{V_1>V_2^a\},\qquad
-D=A_1\cap B_1.
+ \mathcal U=\{U_1<\gamma(U_2)\},\qquad
+ \mathcal V=\{V_1>\lambda(V_2)\},\qquad
+ E=\mathcal U\cap\mathcal V.
 \]
-The paradox event is \(E=A_b\cap B_a\). Because the two pairs are iid and
-their margins are continuous, the two orientations of a discordant pair have
-equal probability. Hence
+Let $\mathcal U_0=\{U_1<U_2\}$, $\mathcal V_0=\{V_1>V_2\}$ and
+$D=\mathcal U_0\cap\mathcal V_0$. The pairs $(U_1,V_1)$ and
+$(U_2,V_2)$ are independent copies from $C$. Exchangeability makes
+the two orientations of discordance equally probable, giving
 \[
-\Pr(D)=\frac12\Pr\{(U_1-U_2)(V_1-V_2)<0\}
-=\frac{1-\tau}{4}=d_\tau.
+ \Prob(D)=\tfrac12\Prob\{(U_1-U_2)(V_1-V_2)<0\}
+         =\frac{1-\tau}{4}=d_\tau .
 \]
-Uniformity of the margins also gives
+Conditioning on $U_2$ and using uniformity of $U_1$ gives
 \[
-\Pr(A_b)=\int_0^1u^bdu=p_U,
-\qquad
-\Pr(B_a)=\int_0^1(1-v^a)dv=p_V.
+ \Prob(\mathcal U\setminus\mathcal U_0)
+  =\int_0^1\{\gamma(u)-u\}^+\,du=e_U,\qquad
+ \Prob(\mathcal U_0\setminus\mathcal U)=c_U .
+\]
+Conditioning on $V_2$ similarly gives the added probability $e_V$
+and the removed probability $c_V$ for the aptitude comparison.
+These identities hold even when a boundary crosses the identity.
+Since
+\[
+\begin{aligned}
+ E\setminus D
+ &\subseteq(\mathcal U\setminus\mathcal U_0)
+        \cup(\mathcal V\setminus\mathcal V_0),\\
+ D\setminus E
+ &\subseteq(\mathcal U_0\setminus\mathcal U)
+        \cup(\mathcal V_0\setminus\mathcal V),
+\end{aligned}
+\]
+the union bound gives $d_\tau-c_U-c_V\le\Prob(E)\le d_\tau+e_U+e_V$.
+Intersecting this interval with the range in
+Proposition~\ref{prop:general-copula-paradox} proves
+\eqref{eq:copula-outer}. Identity boundaries give $E=D$.
+
+For maxima under common achievement margins, integrating $u^{b_n}$
+and $v^{a_n}$ gives $p_n$ and $q_n$. When $b_n\le1\le a_n$,
+$c_U=c_V=0$ and $e_U+e_V=p_n-q_n=\theta_{0,n}$.
+The bounds $\Prob(E)\le\min\{p_n,1-q_n\}$ and
+$\Prob(E)\ge p_n-q_n$ then yield \eqref{eq:copula-sensitive}.
+\end{proof}
+
+% Replace the two supplementary subsections starting at
+% "Calibration and nonidentification" and ending before "Simulations".
+\subsection{Calibration of the Gaussian copula}
+\label{sup:copula-calibration}
+
+Let $(U,V)$ and $(U',V')$ be independent draws from $C_\rho^G$.
+Applying $\Phi^{-1}$ to each coordinate preserves the signs of
+$U-U'$ and $V-V'$. For independent standard normal variables $Z,Z'$,
+\[
+ \frac{1}{\sqrt{2}}
+ \begin{pmatrix}
+ \Phi^{-1}(U)-\Phi^{-1}(U')\\
+ \Phi^{-1}(V)-\Phi^{-1}(V')
+ \end{pmatrix}
+ \overset{d}{=}
+ \begin{pmatrix} Z\\ \rho Z+\sqrt{1-\rho^2}\,Z'\end{pmatrix}.
+\]
+The two coordinates on the right are projections of $(Z,Z')$ onto
+unit vectors separated by an angle $\arccos(\rho)$. Their signs
+differ on two sectors of this angle. By rotational symmetry,
+\[
+ \Prob\{(U-U')(V-V')<0\}=\frac{\arccos(\rho)}{\pi}.
+\]
+Hence Kendall's coefficient satisfies
+$\tau=1-2\arccos(\rho)/\pi=2\arcsin(\rho)/\pi$, giving
+$\rho=\sin(\pi\tau/2)$.
+
+\subsection{Numerical checks for the Gaussian copula}
+\label{sup:copula-checks}
+
+We check the Gaussian probabilities in
+Table~\ref{tab:gaussian-copula-validation} of the main manuscript.
+Both systems have the same achievement distribution and the same
+Gaussian copula $C_\rho^G$. With $(n_1,n_2,N_1,N_2)=(40,60,1000,600)$,
+we have $a_n=N_1/N_2=5/3$, $b_n=n_1/n_2=2/3$, $p_n=0.600$ and
+$q_n=0.375$. For the maxima, the reversal event is
+\[
+ \{U_1<U_2^{b_n},\ V_1>V_2^{a_n}\}.
 \]
 
-If \(b\leq1\), then \(A_1\subseteq A_b\) and
-\(\Pr(A_b\setminus A_1)=e_U\); if \(b\geq1\), then
-\(A_b\subseteq A_1\) and \(\Pr(A_1\setminus A_b)=c_U\). Similarly,
-if \(a\geq1\), then \(B_1\subseteq B_a\) with added probability \(e_V\),
-whereas if \(a\leq1\), then \(B_a\subseteq B_1\) with removed probability
-\(c_V\). Therefore,
+\paragraph{Numerical integration.}
+Conditional on $(U_2,V_2)=(u,v)$, the probability of this event is
 \[
-D\setminus E
-\subseteq (A_1\setminus A_b)\cup(B_1\setminus B_a),
-\qquad
-E\setminus D
-\subseteq (A_b\setminus A_1)\cup(B_a\setminus B_1),
+ u^{b_n}-C_\rho^G(u^{b_n},v^{a_n})
+ =\Phi_{-\rho}\!\left(\Phi^{-1}(u^{b_n}),-\Phi^{-1}(v^{a_n})\right).
 \]
-which implies
+The equality follows by reversing the sign of the second Gaussian
+coordinate in system~1. To average over system~2, we set
+$u=\Phi(Z)$ and $v=\Phi(\rho Z+\sqrt{1-\rho^2}\,Z')$ for independent
+standard normal variables $Z,Z'$. At each interior value of $\tau$
+in the table, increasing the number of Gauss--Hermite nodes per
+dimension from 60 to 120 changed the integral by less than $10^{-9}$.
+At $\tau=1$, exact matching gives $\theta_{0,n}=(p_n-q_n)^+=0.225$.
+At $\tau=0$, independence within each Gaussian pair gives
+$p_n(1-q_n)=0.375$.
+
+\paragraph{Monte Carlo simulation.}
+For each $\tau$, including both endpoints, we independently generate
+$B=2{,}000{,}000$ pairs of systems. In each replication, we draw
+four independent standard normal variables $Z_1,Z_1',Z_2,Z_2'$ and set
 \[
-d_\tau-c_U-c_V\leq\Pr(E)\leq d_\tau+e_U+e_V.
+ U_i=\Phi(Z_i),\qquad
+ V_i=\Phi\!\left(\rho Z_i+\sqrt{1-\rho^2}\,Z_i'\right),
+ \qquad i=1,2.
 \]
-The Fr\'echet bounds for \(E=A_b\cap B_a\) give
+Let $\widehat\theta_{\mathrm{MC}}$ be the fraction of replications
+satisfying both reversal inequalities. Its estimated Monte Carlo
+standard error is
 \[
-\max(0,p_U+p_V-1)\leq\Pr(E)\leq\min(p_U,p_V).
+ \widehat{\mathrm{MCSE}}=
+ \left\{\widehat\theta_{\mathrm{MC}}
+ (1-\widehat\theta_{\mathrm{MC}})/B\right\}^{1/2}.
 \]
-Intersecting the two intervals proves the stated bounds. If \(a=b=1\), all
-four adjustment terms vanish and \(E=D\), so both bounds equal \(d_\tau\).
-If \(\tau=1\) and \(b\leq1\leq a\), then \(c_U=c_V=0\) and
-\(e_U+e_V=p_U+p_V-1\), so the bounds again coincide.
-\end{proof}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrr}
+\hline
+$\tau$ & Gaussian probability & MC estimate & MCSE & Standardized error\\
+\hline
+1.00 & 0.225000 & 0.2247825 & 0.000295 & $-0.737$\\
+0.95 & 0.225000 & 0.2249780 & 0.000295 & $-0.075$\\
+0.90 & 0.225040 & 0.2249775 & 0.000295 & $-0.212$\\
+0.75 & 0.231194 & 0.2312260 & 0.000298 & $ 0.109$\\
+0.50 & 0.268174 & 0.2681470 & 0.000313 & $-0.088$\\
+0.00 & 0.375000 & 0.3749650 & 0.000342 & $-0.102$\\
+\hline
+\end{tabular}
+\caption{Gaussian copula probabilities and independent Monte Carlo
+estimates for the maxima. The standardized error is the simulated
+estimate minus the Gaussian probability, divided by the estimated
+MCSE, using unrounded values. Each row uses a separate pseudorandom
+stream with base seed 20261216.}
+\label{tab:copula-mc-checks}
+\end{table}
+
+In Table~\ref{tab:copula-mc-checks}, the largest absolute standardized
+error is $0.737$. At $\tau=0.90$, the Monte Carlo estimate falls
+slightly below the lower bound $0.225$ in \eqref{eq:copula-sensitive}.
+Its difference from the Gaussian probability is only $0.212$
+estimated standard errors. The increase of approximately $0.000040$
+over exact matching is smaller than the Monte Carlo standard error
+of $0.000295$. The numerical integral therefore provides the precision
+needed to quantify this small increase.
 
 
 \section{Simulations}

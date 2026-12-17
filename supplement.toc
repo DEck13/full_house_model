@@ -7,9 +7,17 @@
 \contentsline {subsection}{\numberline {1.5}Proof of Lemma~\ref {lemma:beta-quantile-density-comparison}}{6}{subsection.1.5}%
 \contentsline {subsection}{\numberline {1.6}Proof of Proposition~\ref {prop:condition2}}{7}{subsection.1.6}%
 \contentsline {subsection}{\numberline {1.7}Proof of Proposition~\ref {prop:weakstodom}}{9}{subsection.1.7}%
-\contentsline {subsection}{\numberline {1.8}Proof of Theorem~\ref {theorem:normalgeneral}}{10}{subsection.1.8}%
-\contentsline {subsection}{\numberline {1.9}Proof of Theorem \ref {theorem:plugin}}{11}{subsection.1.9}%
-\contentsline {section}{\numberline {2}Simulations}{16}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Simulation Results for Theorem \ref {theorem:normalgeneral}}{16}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Sensitivity Analysis for Theorem~\ref {theorem:samedistgeneral}}{17}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Ratio of $N_2$ and $N_1$ Under a Skewed Gamma Achievement Distribution}{20}{subsection.2.3}%
+\contentsline {subsection}{\numberline {1.8}Proof of Lemma~\ref {lemma:Rbound}}{10}{subsection.1.8}%
+\contentsline {subsection}{\numberline {1.9}Proof of Theorem~\ref {theorem:normalgeneral}}{11}{subsection.1.9}%
+\contentsline {subsection}{\numberline {1.10}Proof of Theorem~\ref {theorem:plugin}}{12}{subsection.1.10}%
+\contentsline {subsection}{\numberline {1.11}Proof of Corollary~\ref {corollary:paradox-limit}}{15}{subsection.1.11}%
+\contentsline {subsection}{\numberline {1.12}Proof of Proposition~\ref {prop:general-copula-paradox}}{15}{subsection.1.12}%
+\contentsline {subsection}{\numberline {1.13}Proof of Proposition~\ref {prop:common-copula-bounds}}{16}{subsection.1.13}%
+\contentsline {subsection}{\numberline {1.14}Calibration and nonidentification}{17}{subsection.1.14}%
+\contentsline {paragraph}{Gaussian copula.}{17}{section*.3}%
+\contentsline {paragraph}{Mixture copula.}{17}{section*.4}%
+\contentsline {subsection}{\numberline {1.15}Numerical checks for the copula comparison}{18}{subsection.1.15}%
+\contentsline {section}{\numberline {2}Simulations}{19}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Simulation Results for Theorem \ref {theorem:normalgeneral}}{19}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Sensitivity Analysis for Theorem~\ref {theorem:samedistgeneral}}{20}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Ratio of $N_2$ and $N_1$ Under a Skewed Gamma Achievement Distribution}{23}{subsection.2.3}%
